@@ -372,60 +372,60 @@
      header's backdrop-filter would otherwise trap position: fixed.
      Look of the petals: .petal in css/styles.css.
      ------------------------------------------------------------------------ */
-  const MAX_PETALS = 18;       // most petals on screen at once
-  const COOLDOWN_MS = 500;     // shortest gap between bursts
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const between = (min, max) => min + Math.random() * (max - min);
-  let petalCount = 0;
-  let lastBurst = -Infinity;
+  // const MAX_PETALS = 18;       // most petals on screen at once
+  // const COOLDOWN_MS = 500;     // shortest gap between bursts
+  // const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // const between = (min, max) => min + Math.random() * (max - min);
+  // let petalCount = 0;
+  // let lastBurst = -Infinity;
 
-  function releasePetals(source) {
-    const now = performance.now();
-    if (reducedMotion.matches || now - lastBurst < COOLDOWN_MS) return;
+  // function releasePetals(source) {
+  //   const now = performance.now();
+  //   if (reducedMotion.matches || now - lastBurst < COOLDOWN_MS) return;
 
-    const burst = Math.min(4 + Math.floor(Math.random() * 3), MAX_PETALS - petalCount);
-    if (burst <= 0) return;
-    lastBurst = now;
+  //   const burst = Math.min(4 + Math.floor(Math.random() * 3), MAX_PETALS - petalCount);
+  //   if (burst <= 0) return;
+  //   lastBurst = now;
 
-    const box = source.getBoundingClientRect();
-    for (let i = 0; i < burst; i++) {
-      const petal = document.createElement("span");
-      const duration = between(1500, 2200);
-      const delay = between(0, 250);
-      const size = between(9, 14);
+  //   const box = source.getBoundingClientRect();
+  //   for (let i = 0; i < burst; i++) {
+  //     const petal = document.createElement("span");
+  //     const duration = between(1500, 2200);
+  //     const delay = between(0, 250);
+  //     const size = between(9, 14);
 
-      petal.className = "petal";
-      petal.setAttribute("aria-hidden", "true");
-      petal.style.left = `${between(box.left, box.right)}px`;
-      petal.style.top = `${box.bottom - 4}px`;
-      petal.style.width = `${size}px`;
-      petal.style.height = `${size * 0.8}px`;
-      petal.style.animationDuration = `${duration}ms`;
-      petal.style.animationDelay = `${delay}ms`;
-      petal.style.setProperty("--drift", `${between(-70, 70)}px`);
-      petal.style.setProperty("--fall", `${between(220, 360)}px`);
-      petal.style.setProperty("--spin", `${between(-300, 300)}deg`);
+  //     petal.className = "petal";
+  //     petal.setAttribute("aria-hidden", "true");
+  //     petal.style.left = `${between(box.left, box.right)}px`;
+  //     petal.style.top = `${box.bottom - 4}px`;
+  //     petal.style.width = `${size}px`;
+  //     petal.style.height = `${size * 0.8}px`;
+  //     petal.style.animationDuration = `${duration}ms`;
+  //     petal.style.animationDelay = `${delay}ms`;
+  //     petal.style.setProperty("--drift", `${between(-70, 70)}px`);
+  //     petal.style.setProperty("--fall", `${between(220, 360)}px`);
+  //     petal.style.setProperty("--spin", `${between(-300, 300)}deg`);
 
-      document.body.appendChild(petal);
-      petalCount++;
-      setTimeout(() => {
-        petal.remove();
-        petalCount--;
-      }, duration + delay);
-    }
-  }
+  //     document.body.appendChild(petal);
+  //     petalCount++;
+  //     setTimeout(() => {
+  //       petal.remove();
+  //       petalCount--;
+  //     }, duration + delay);
+  //   }
+  // }
 
-  document.querySelectorAll(".nav-links a").forEach((link) => {
-    link.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") releasePetals(link);
-    });
-  });
+  // document.querySelectorAll(".nav-links a").forEach((link) => {
+  //   link.addEventListener("pointerenter", (e) => {
+  //     if (e.pointerType === "mouse") releasePetals(link);
+  //   });
+  // });
 
-  if (toggle && links) {
-    toggle.addEventListener("click", () => {
-      if (links.classList.contains("is-open")) releasePetals(toggle);
-    });
-  }
+  // if (toggle && links) {
+  //   toggle.addEventListener("click", () => {
+  //     if (links.classList.contains("is-open")) releasePetals(toggle);
+  //   });
+  // }
 
 
   /* ------------------------------------------------------------------------
@@ -464,4 +464,282 @@
       resetTimer = setTimeout(() => (button.textContent = label), 2000);
     });
   });
+})();
+
+
+/* ==========================================================================
+   REDESIGN · DEC 2026
+   Home-page pieces added in the December redesign. Each part checks that
+   its elements exist, so this file still works on every other page.
+     a. Hero name: letters turn cream where they cross the photo
+     b. Ticket barcode
+     c. Komorebi: leaf shadows drift a little; the cursor nudges them
+     d. Butterfly flutters when the cursor passes over it
+     e. Photo roll: two stacked prints with camera-style text
+   ========================================================================== */
+(function () {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* a. Hero name ----------------------------------------------------------- */
+  const name = document.getElementById("hero-name");
+  const photoFrame = document.querySelector(".hero-photo .frame");
+  if (name && photoFrame) {
+    const ghost = document.createElement("div");
+    ghost.className = "ghost";
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.innerHTML = name.innerHTML;
+    photoFrame.appendChild(ghost);
+    const place = () => {
+      const a = name.getBoundingClientRect();
+      const b = photoFrame.getBoundingClientRect();
+      ghost.style.left = a.left - b.left + "px";
+      ghost.style.top = a.top - b.top + "px";
+      ghost.style.width = a.width + "px";
+    };
+    place();
+    window.addEventListener("resize", place);
+    if (document.fonts) document.fonts.ready.then(place);
+  }
+
+  /* b. Barcode ------------------------------------------------------------- */
+  const barcode = document.getElementById("barcode");
+  if (barcode) {
+    const widths = [2,1,3,1,1,2,1,3,2,1,1,2,3,1,2,1,1,3,1,2,2,1,3,1,1,2,1,1,3,2,1,2];
+    let x = 0, bars = "";
+    widths.forEach((w, i) => {
+      if (x >= 92) return;
+      if (i % 2 === 0) bars += `<rect x="${x}" width="${w}" height="38"/>`;
+      x += w + 0.6;
+    });
+    barcode.innerHTML = bars;
+  }
+
+  /* c + d. Komorebi and butterfly ----------------------------------------- */
+  const hero = document.getElementById("hero");
+  const near = hero && hero.querySelector(".leaves .near");
+  const bfly = document.getElementById("bfly");
+  if (hero && near) {
+    let px = null, py = 0, tx = 0, ty = 0, ox = 0, oy = 0, cool = 0, visible = true;
+    new IntersectionObserver((e) => (visible = e[0].isIntersecting)).observe(hero);
+
+    hero.addEventListener("pointermove", (e) => {
+      if (px !== null) {
+        tx = Math.max(-6, Math.min(6, tx + (e.clientX - px) * 0.02));
+        ty = Math.max(-4, Math.min(4, ty + (e.clientY - py) * 0.02));
+      }
+      px = e.clientX; py = e.clientY;
+      if (bfly && performance.now() > cool) {
+        const b = bfly.getBoundingClientRect();
+        const dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2);
+        if (dx * dx + dy * dy < (b.width * 0.9) ** 2) {
+          bfly.classList.remove("flick");
+          void bfly.offsetWidth;            // restart the animation
+          bfly.classList.add("flick");
+          cool = performance.now() + 2500;
+        }
+      }
+    });
+    hero.addEventListener("pointerleave", () => (px = null));
+
+    if (!reduceMotion) {
+      const loop = (now) => {
+        if (visible) {
+          const t = now / 1000;
+          tx *= 0.985; ty *= 0.985;
+          ox += (tx - ox) * 0.03; oy += (ty - oy) * 0.03;
+          near.style.transform = `translate3d(${Math.sin(t * 0.12) * 3 + ox}px, ${Math.cos(t * 0.09) * 2 + oy}px, 0)`;
+          near.style.opacity = 0.18 + Math.sin(t * 0.2) * 0.05;
+        }
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+  }
+
+  /* e. Photo roll ---------------------------------------------------------- */
+  const stack = document.getElementById("stack");
+  if (stack) {
+    // [file, alt text, caption]. Add a photo by adding a line here.
+    const ROLL = [
+      ["images/photos/photoex1.jpg", "a hand grabbing a crab", "okinawa"],
+      ["images/photos/photoex2.jpg", "window with curtains", "village walk"],
+      ["images/photos/photoex3.jpg", "busan intersection with two people talking", "busan intersection"],
+      ["images/photos/photoex4.jpg", "curled up dead leaf", "near winter"],
+      ["images/photos/photoex5.jpg", "boat in a jungle overgrown with foliage", "jungle boat"],
+      ["images/photos/photoex6.jpg", "flowers at a flower stand", "for a lover"],
+      ["images/photos/photoex7.jpg", "building with cute graffiti", "seoul city walk"],
+    ];
+    const N = ROLL.length;
+    let cur = 0, busy = false;
+    let front = document.getElementById("print-a");
+    let back = document.getElementById("print-b");
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const fill = (el, i, isFront) => {
+      const img = el.querySelector("img");
+      img.src = ROLL[i][0];
+      img.alt = isFront ? ROLL[i][1] : "";
+      el.querySelector(".fno").textContent = `▶ 100-${String(i + 1).padStart(4, "0")}`;
+      el.querySelector(".cnt").textContent = `${i + 1}/${N}`;
+      el.querySelector(".cap").textContent = ROLL[i][2];
+    };
+    const label = () => {
+      document.getElementById("roll-cap").textContent = `frame ${pad(cur + 1)} · ${ROLL[cur][2]}`;
+    };
+    fill(front, 0, true); fill(back, 1, false); label();
+
+    const go = (d) => {
+      if (busy) return;
+      cur = (cur + d + N) % N;
+      if (reduceMotion) { fill(front, cur, true); fill(back, (cur + 1) % N, false); label(); return; }
+      busy = true;
+      if (d < 0) fill(back, cur, false);   // going back: put that photo behind first
+      front.className = "print out";
+      back.className = "print front";
+      setTimeout(() => {
+        [front, back] = [back, front];
+        front.querySelector("img").alt = ROLL[cur][1];
+        back.style.transition = "none";
+        back.className = "print back";
+        fill(back, (cur + 1) % N, false);
+        void back.offsetWidth;
+        back.style.transition = "";
+        busy = false;
+      }, 560);
+      label();
+    };
+
+    document.getElementById("roll-prev").addEventListener("click", () => go(-1));
+    document.getElementById("roll-next").addEventListener("click", () => go(1));
+    document.getElementById("roll-info").addEventListener("click", (e) => {
+      const on = stack.classList.toggle("clean");
+      e.currentTarget.setAttribute("aria-pressed", on);
+    });
+    let sx = null;
+    stack.addEventListener("pointerdown", (e) => (sx = e.clientX));
+    stack.addEventListener("pointerup", (e) => {
+      if (sx === null) return;
+      const d = e.clientX - sx; sx = null;
+      go(Math.abs(d) > 30 && d > 0 ? -1 : 1);
+    });
+    stack.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { go(1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
+    });
+  }
+})();
+
+/* ==========================================================================
+   13. HAND-DRAWN CARD EDGES
+   Each card gets a loose, marker-style outline drawn at its real size, so
+   long wide cards and small square ones both keep their shape. The result is
+   stored in the --wave custom property, which css/styles.css reads.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var SELECTOR = [
+    ".edu-card", ".meta-grid", ".stat", ".stat-tile", ".card", ".phases li",
+    ".owned li", ".persona", ".quote", ".pcard", ".ds-tile", ".table-wrap",
+    ".hp-note", ".prompt-block", ".chart", ".flow li", ".tree li"
+  ].join(",");
+
+  var INK = { line: "#9DB896", moss: "#5B7F53", sunset: "#A64B21", golden: "#D9A441" };
+  var STAT_ORDER = ["moss", "sunset", "golden"];   // matches the old nth-child colours
+
+  function colourFor(el) {
+    if (el.matches(".stat")) {
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      return STAT_ORDER[i % 3];
+    }
+    if (el.matches(".stat-tile")) return "moss";
+    if (el.matches(".prompt-block")) return "sunset";
+    return "line";
+  }
+
+  // Random-looking but repeatable: the same card always gets the same wobble.
+  function rng(seed) {
+    var x = seed || 1;
+    return function () { x = (x * 16807) % 2147483647; return x / 2147483647; };
+  }
+
+  // Points around a rounded rectangle, nudged outward/inward by a slow drift.
+  function driftPath(w, h, r, inset, amp, cycle, phase, seed) {
+    var rand = rng(seed);
+    var a = inset, b = w - inset, c = h - inset;
+    var rr = Math.min(r, (b - a) / 2, (c - a) / 2);
+    var edges = [];  // [x0,y0,x1,y1,nx,ny] straight runs, plus arcs
+    var pieces = [
+      { t: "line", x0: a + rr, y0: a, x1: b - rr, y1: a, nx: 0, ny: -1 },
+      { t: "arc", cx: b - rr, cy: a + rr, s: -90, e: 0 },
+      { t: "line", x0: b, y0: a + rr, x1: b, y1: c - rr, nx: 1, ny: 0 },
+      { t: "arc", cx: b - rr, cy: c - rr, s: 0, e: 90 },
+      { t: "line", x0: b - rr, y0: c, x1: a + rr, y1: c, nx: 0, ny: 1 },
+      { t: "arc", cx: a + rr, cy: c - rr, s: 90, e: 180 },
+      { t: "line", x0: a, y0: c - rr, x1: a, y1: a + rr, nx: -1, ny: 0 },
+      { t: "arc", cx: a + rr, cy: a + rr, s: 180, e: 270 }
+    ];
+    var lens = pieces.map(function (p) {
+      return p.t === "line"
+        ? Math.hypot(p.x1 - p.x0, p.y1 - p.y0)
+        : Math.PI * rr / 2;
+    });
+    var total = lens.reduce(function (s, v) { return s + v; }, 0);
+    var k1 = Math.max(2, Math.round(total / cycle));   // slow, long undulation
+    var k2 = k1 * 2 + 1;                                // small secondary ripple
+    var p1 = phase + rand() * 0.6, p2 = phase * 1.7 + rand() * 0.6;
+    var step = 2.5, out = [], acc = 0;
+
+    pieces.forEach(function (p, idx) {
+      var L = lens[idx], n = Math.max(1, Math.round(L / step));
+      for (var i = 0; i < n; i++) {
+        var f = i / n, x, y, nx, ny;
+        if (p.t === "line") {
+          x = p.x0 + (p.x1 - p.x0) * f; y = p.y0 + (p.y1 - p.y0) * f;
+          nx = p.nx; ny = p.ny;
+        } else {
+          var ang = (p.s + (p.e - p.s) * f) * Math.PI / 180;
+          nx = Math.cos(ang); ny = Math.sin(ang);
+          x = p.cx + rr * nx; y = p.cy + rr * ny;
+        }
+        var t = 2 * Math.PI * (acc + L * f) / total;
+        var d = amp * (0.7 * Math.sin(k1 * t + p1) + 0.3 * Math.sin(k2 * t + p2));
+        out.push((out.length ? "L" : "M") + (x + nx * d).toFixed(1) + " " + (y + ny * d).toFixed(1));
+      }
+      acc += L;
+    });
+    return out.join(" ") + " Z";
+  }
+
+  function svgFor(el) {
+    var w = Math.round(el.clientWidth), h = Math.round(el.clientHeight);
+    if (w < 40 || h < 40) return "none";
+    var ink = INK[colourFor(el)];
+    var r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 18;
+    var seed = (w * 31 + h * 17) % 9973 + 1;
+    var main = driftPath(w, h, r, 3, 2.6, 380, 0.0, seed);
+    var echo = driftPath(w, h, r, 5, 2.0, 380, 1.7, seed + 7);
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+      '<path d="' + main + '" fill="none" stroke="' + ink + '" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<path d="' + echo + '" fill="none" stroke="' + ink + '" stroke-opacity=".45" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '</svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+
+  function draw(el) {
+    el.style.setProperty("--wave", svgFor(el));
+    el.style.backgroundRepeat = "no-repeat";   // one drawing per card, never tiled
+  }
+
+  var cards = document.querySelectorAll(SELECTOR);
+  if (!cards.length) return;
+  if ("ResizeObserver" in window) {
+    var ro = new ResizeObserver(function (entries) {
+      entries.forEach(function (e) { draw(e.target); });
+    });
+    cards.forEach(function (el) { ro.observe(el); });
+  } else {
+    cards.forEach(draw);
+  }
 })();

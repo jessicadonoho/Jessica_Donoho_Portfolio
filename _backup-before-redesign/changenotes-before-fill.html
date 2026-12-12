@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<!--
+  ==========================================================================
+  CASE STUDY — Change Notes (SI 511, Product Discovery, Team #5 "Sticky Note")
+  DRAFT. Built from CHANGE_NOTES_PORTFOLIO_BRIEF.md.
+
+  Jess writes the prose. Every gap is a visible placeholder:
+    [[JESS WRITES — ...]]   prose she still needs to write (with prompts)
+    [[NEEDS SOURCE]]        a fact or quote that must come from a source report
+  Do not publish until every placeholder is resolved (brief, Section 7).
+
+  PAGE MAP (matches brief Section 4):
+    #hero  #glance  #problem  #research  #themes  #competitive  #solution
+    #ideas  #testing  #expert  #business  #feasibility  #prototype
+    #reflection  #next  #ai-use  #references
+  ==========================================================================
+-->
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Change Notes — Jessica Donoho</title>
+  <meta name="description" content="Change Notes: a discovery project for a learning tool that helps students understand the AI-written code they ship. Prototype tested with three participants." />
+  <link rel="icon" href="images/favicon.ico" sizes="any" />
+  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,300..500&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Nunito:wght@400;600;700;800&family=Playpen+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/html_reset.css"/>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    /* Page-specific pieces. Shared tokens come from css/styles.css. */
+    .prompt-block {
+      background: var(--wave, none), #FFF6DC;
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin: 24px 0;
+      max-width: 720px;
+      font-size: .95rem;
+    }
+    .prompt-block strong { color: var(--sunset); letter-spacing: .02em; }
+    .prompt-block p { margin: 6px 0; }
+    .needs {
+      background: #F7E3DA;
+      color: var(--sunset);
+      font-weight: 700;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: .9em;
+      white-space: nowrap;
+    }
+    .chart {
+      background: var(--wave, none), var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 28px 0;
+      max-width: 720px;
+    }
+    .chart h3 { margin-top: 0; font-size: 1.1rem; }
+    .chart .chart-note { color: var(--ink-soft); font-size: .9rem; margin: 12px 0 0; }
+    /* Logo slots: empty dashed box until an image is added. To add one, put
+       <img src="images/changenotes/icons/NAME.png" alt="" /> inside the matching .comp-icon span. */
+    .comp-icon {
+      display: inline-block; width: 28px; height: 28px; margin-right: 10px;
+      vertical-align: middle; border-radius: 6px;
+      border: 1.5px dashed var(--line-strong); overflow: hidden;
+    }
+    .comp-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .comp-group + .comp-group { margin-top: 36px; }
+    .comp-group h3 { margin: 0 0 4px; font-size: 1.15rem; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(96px, 150px) 1fr 56px;
+      gap: 12px;
+      align-items: center;
+      margin: 10px 0;
+      font-size: .95rem;
+    }
+    .bar-track { background: var(--paper-deep); border-radius: 4px; height: 22px; position: relative; overflow: hidden; }
+    .bar-fill { position: absolute; inset: 0 auto 0 0; background: var(--moss); border-radius: 4px; }
+    .bar-fill--neutral { background: var(--line-strong); }
+    .bar-value { font-weight: 700; text-align: right; }
+    .stat-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 28px 0; }
+    .stat-tiles .stat-tile {
+      background: var(--wave, none), var(--card);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .stat-tiles .num { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: var(--ink); line-height: 1; }
+    .stat-tiles p { margin: 10px 0 0; font-size: .92rem; color: var(--ink-soft); }
+    .heat td { text-align: center; font-weight: 700; min-width: 56px; }
+    .heat td.h-hi { background: var(--moss-dark); color: var(--paper); }
+    .heat td.h-mid { background: #E6D9B8; color: var(--ink); }
+    .heat td.h-lo { background: #F7D9C9; color: var(--ink); }
+    .heat th:not(:first-child) { text-align: center; }
+    .legend { font-size: .9rem; color: var(--ink-soft); margin: 10px 0 0; }
+    .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin: 28px 0; list-style: none; padding: 0; }
+    .flow li {
+      flex: 1 1 150px; background: var(--wave, none), var(--card);
+      border-radius: var(--radius-sm); padding: 14px; font-size: .95rem;
+    }
+    .flow li b { display: block; font-family: var(--font-hand); font-weight: 400; color: var(--sunset); font-size: 1.05rem; }
+    .flow li + li::before { content: none; }
+    .tree { margin: 28px 0; font-size: .95rem; }
+    .tree ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .tree li { background: var(--wave, none), var(--card); border-radius: var(--radius-sm); padding: 12px 16px; }
+    .figure-pair { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 900px) { .figure-pair { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======================================================================
+       SITE HEADER (same as the other case-study pages)
+       ====================================================================== -->
+  <header class="site-header">
+    <a class="skip-link" href="#main">Skip to Main</a>
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html">
+        <img src="images/logo.png" alt="" width="34" height="34" />
+        jess donoho
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="coding.html">Code</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main id="main">
+
+    <!-- ====================================================================
+         1 · HERO
+         ==================================================================== -->
+    <section class="cs-hero" id="hero">
+      <div class="container">
+        <a class="back" href="projects.html">← all projects</a>
+
+        <span class="hand-label">case study · product discovery</span>
+        <h1>Change Notes: a platform for programming classrooms</h1>
+        <h2>A project that evolved from explaining AI-generated code to supporting students where they are at.</h2>
+        <p class="lede">
+          With the rise of AI, we are seeking to confront how students engage with their
+          course concepts. Change Notes is a digital notebook and IDE extension that helps
+          students build that understanding on their own learning journey.
+        </p>
+
+        <div class="meta-grid">
+          <div>
+            <p class="meta-label">My role</p>
+            <p>Lead Product Manager</p>
+          </div>
+          <div>
+            <p class="meta-label">Team</p>
+            <p>Team #5 "Sticky Note": Jessica Donoho (lead product manager), Jack Becker (<span class="needs">[[JESS: Jack's title]]</span>), Jiayi Xu, Yuxin Jiang, Zhiling Liang</p>
+          </div>
+          <div>
+            <p class="meta-label">Course</p>
+            <p>SI 511 Product Discovery<br />University of Michigan School of Information, Fall 2026</p>
+          </div>
+          <div>
+            <p class="meta-label">Status</p>
+            <p>Prototype, Fall 2026<br />Tested with 5 participants</p>
+          </div>
+        </div>
+
+        <figure class="shot reveal">
+          <img src="images/changenotes/v1-ide.png" alt="Iteration 1 editor: a VS Code-style IDE with a Python file and the ChangeNotes panel waiting for an AI session." />
+          <figcaption>Iteration 1: the editor with the ChangeNotes panel</figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <div class="container cs-layout">
+
+      <nav class="toc" aria-label="Case study sections">
+        <span class="hand-label">trail map</span>
+        <ol>
+          <li><a href="#glance">At a glance</a></li>
+          <li><a href="#problem">The problem</a></li>
+          <li><a href="#research">Research and evidence</a></li>
+          <li><a href="#themes">Five themes</a></li>
+          <li><a href="#competitive">Competitive landscape</a></li>
+          <li><a href="#solution">The solution</a></li>
+          <li><a href="#ideas">Ideas and direction</a></li>
+          <li><a href="#testing">Testing assumptions</a></li>
+          <li><a href="#expert">Expert and pre-mortem</a></li>
+          <li><a href="#business">Business model</a></li>
+          <li><a href="#feasibility">Feasibility</a></li>
+          <li><a href="#prototype">Prototype</a></li>
+          <li><a href="#reflection">My role and reflection</a></li>
+          <li><a href="#next">Next steps</a></li>
+          <li><a href="#ai-use">AI use disclosure</a></li>
+          <li><a href="#references">References</a></li>
+        </ol>
+      </nav>
+
+      <article>
+
+        <!-- 2 · AT A GLANCE -->
+        <section class="cs-section" id="glance">
+          <span class="hand-label">2 · at a glance</span>
+          <h2>The project in ten seconds</h2>
+          <div class="meta-grid">
+            <div>
+              <p class="meta-label">My role</p>
+              <p>Lead Product Manager</p>
+            </div>
+            <div>
+              <p class="meta-label">Team</p>
+              <p>Team #5: Jessica Donoho, Jack Becker, Jiayi Xu, Yuxin Jiang, Zhiling Liang</p>
+            </div>
+            <div>
+              <p class="meta-label">Timeline</p>
+              <p>Fall 2026, SI 511 Product Discovery</p>
+            </div>
+            <div>
+              <p class="meta-label">Outcome</p>
+              <p>Identified the version of the product that would be strongest for future release.</p>
+            </div>
+          </div>
+          <p class="meta-label" style="margin-top: 24px;">Methods</p>
+          <ul>
+            <li>Desk research</li>
+            <li>Interviews (5 participants)</li>
+            <li>PR/FAQ (concept press release)</li>
+            <li>Lean Business Canvas and Value Proposition Canvas</li>
+            <li>Journey map and service blueprint</li>
+            <li>Competitive analysis</li>
+            <li>Assumption mapping</li>
+            <li>Expert interview and pre-mortem</li>
+            <li>Usability testing (5 participants)</li>
+            <li>One-question survey</li>
+          </ul>
+        </section>
+
+
+        <!-- 3 · THE PROBLEM -->
+        <section class="cs-section" id="problem">
+          <span class="hand-label">3 · the problem</span>
+          <h2>AI code gets shipped before anyone understands it</h2>
+          <blockquote class="quote reveal" style="margin-top: 36px;">
+            <p>How might we help students and junior developers grow their skills when using AI?</p>
+            <cite>Design question</cite>
+          </blockquote>
+            <p>
+              As AI coding tools become standard
+              students and early-career developers are producing code they can't fully explain 
+              or verify (Stack Overflow, “AI”). As this continues, entry roles are decreasing year by year. 
+              A thinner pipeline of future senior engineers could affect the implementation and maintenance 
+              of all technology going forward. We seek to narrow in on the gap in AI learning tools.
+            </p>
+
+          <div class="stat-tiles" role="list" aria-label="Developer survey figures">
+            <div class="stat-tile" role="listitem">
+              <div class="num">84%</div>
+              <p>of developers use or plan to use AI tools.</p>
+              <p><small>Source: Stack Overflow 2025, "AI"</small></p>
+            </div>
+            <div class="stat-tile" role="listitem">
+              <div class="num">66%</div>
+              <p>name "AI solutions that are almost right, but not quite" as their biggest frustration.</p>
+              <p><small>Source: Stack Overflow 2025</small></p>
+            </div>
+            <div class="stat-tile" role="listitem">
+              <div class="num">45%</div>
+              <p>say debugging AI-generated code takes more time.</p>
+              <p><small>Source: Stack Overflow 2025</small></p>
+            </div>
+          </div>
+          <p class="chart-note">Chart 1, "Developers' AI adoption and frustrations." The three figures are in the tiles above. Each is a survey share of developers, as published.</p>
+        </section>
+
+
+        <!-- 4 · RESEARCH AND EVIDENCE -->
+        <section class="cs-section" id="research">
+          <span class="hand-label">4 · research and evidence</span>
+          <h2>Published research and our own interviews</h2>
+
+          <h3>Secondary research</h3>
+          <p>
+            
+          </p>
+          <p>What stood out most was that students who relied completely on AI did worse than the others. But AI is becoming a common tool, so people have to manage the basics to use it effectively.</p>
+
+          <div class="chart" role="group" aria-labelledby="chart2-title">
+            <h3 id="chart2-title">Chart 2: The learning gap</h3>
+            <p id="chart2-desc" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Bar chart. Quiz score for developers who used AI: 50 percent. Quiz score for developers who coded by hand: 67 percent. The gap was largest on debugging.</p>
+            <div class="bar-row">
+              <span>Used AI</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--neutral" style="width: 50%"></div></div>
+              <span class="bar-value">50%</span>
+            </div>
+            <div class="bar-row">
+              <span>Coded by hand</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 67%"></div></div>
+              <span class="bar-value">67%</span>
+            </div>
+            <p class="chart-note"><strong>Secondary data, not from our study.</strong> Quiz scores from a 2026 randomized trial (Shen and Tamkin, Anthropic, Jan. 2026). The trial had 52 participants, mostly junior engineers (per the Opportunity report). The gap was largest on debugging.</p>
+            <table>
+              <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Chart 2 data</caption>
+              <thead><tr><th scope="col">Group</th><th scope="col">Quiz score</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Used AI</th><td>50%</td></tr>
+                <tr><th scope="row">Coded by hand</th><td>67%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Primary research</h3>
+          <p>We interviewed five people who use AI coding tools:</p>
+          <ul>
+            <li><strong>P1:</strong> UMSI master's student, uses Cursor, Claude, and ChatGPT.</li>
+            <li><strong>P2 and P3:</strong> UMSI Big Data Analytics master's students.</li>
+            <li><strong>P4:</strong> computer science master's student.</li>
+            <li><strong>P5:</strong> independent researcher in mathematics and computational science.</li>
+          </ul>
+          <p>I ran one interview and one usability test. I also led the review sessions where we wrote the protocols, directing my teammates to think through each question logically.</p>
+        </section>
+
+
+        <!-- 5 · FIVE THEMES -->
+        <section class="cs-section" id="themes">
+          <span class="hand-label">5 · five themes</span>
+          <h2>What the five interviews had in common</h2>
+          <p>Each card has the theme, how many participants raised it, a one-line insight, and one verbatim quote. Quotes are shown as P1–P5 and must match the source wording.</p>
+
+          <div class="cards">
+            <div class="card">
+              <span class="tag">theme 1 · 4 of 5 participants</span>
+              <h3>AI code can look correct and still be wrong</h3>
+              <p><q>“I caught it because I knew what the states were supposed to be.”</q> <span class="chart-note">— P5</span></p>
+            </div>
+            <div class="card">
+              <span class="tag">theme 2 · 3 of 5 participants</span>
+              <h3>Learners lower the bar for what counts as understanding</h3>
+              <p><q>“the definition of understanding has changed for me.”</q> <span class="chart-note">— P1</span></p>
+            </div>
+            <div class="card">
+              <span class="tag">theme 3 · all 5 participants</span>
+              <h3>Verification depends on fundamentals</h3>
+              <p><q>“tested it on examples where I already knew the expected result.”</q> <span class="chart-note">— P4</span></p>
+            </div>
+            <div class="card">
+              <span class="tag">theme 4 · 4 of 5 participants</span>
+              <h3>AI replaced the human mentor for speed, but people are still the trusted check</h3>
+              <p><q>“feedback from people who are good at coding makes me feel like I can trust it.”</q> <span class="chart-note">— P1</span></p>
+            </div>
+            <div class="card">
+              <span class="tag">theme 5 · 3 of 5 participants</span>
+              <h3>Users want smaller changes they can review, with the reasoning shown</h3>
+              <p><q>“I don’t like the agent changing code directly. I don’t understand what’s happening.”</q> <span class="chart-note">— P1</span></p>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 6 · COMPETITIVE LANDSCAPE -->
+        <section class="cs-section" id="competitive">
+          <span class="hand-label">6 · competitive landscape</span>
+          <h2>Where Change Notes fits</h2>
+
+          <div class="comp-group">
+            <h3>AI learning tools</h3>
+            <div class="table-wrap">
+            <table>
+              <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">AI learning tools: strengths, weaknesses, and gaps</caption>
+              <thead>
+                <tr><th scope="col">Competitor</th><th scope="col">Strength</th><th scope="col">Weakness</th><th scope="col">Gap</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="comp-icon" aria-hidden="true"></span>Claude Code Learning and Explanatory modes</th><td>Leaves snippets explaining the code it writes.<br />Lets the user write pieces of the code.<br />Remembers feedback the user gives it.</td><td>Stores memory about user corrections, not user strengths and weaknesses. The memory improves Claude, not the user.</td><td>Opt-in. Users must discover the modes themselves; in the terminal this can be difficult.<br />Does not remember what the user is struggling with.</td></tr>
+                <tr><th scope="row"><span class="comp-icon" aria-hidden="true"></span>ChatGPT Study Mode</th><td>Scaffolds assignment preparation with steps and checklists.</td><td>Not incorporated into Codex, which has only chat, agent, goal, and plan modes.</td><td>Full integration with major IDEs.</td></tr>
+                <tr><th scope="row"><span class="comp-icon" aria-hidden="true"></span>Gemini Guided Learning</th><td>Learning-focused; asks guided questions about the problem.</td><td>Not code-specific.</td><td>Learning mode optimized for code.</td></tr>
+                <tr><th scope="row"><span class="comp-icon" aria-hidden="true"></span>Greptile and CodeRabbit</th><td>AI code review for debugging.</td><td>Debuggers, not learning tools.</td><td>Users are less encouraged to debug themselves.</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+
+          <div class="comp-group">
+            <h3>Course and assignment platforms</h3>
+            <div class="table-wrap">
+            <table>
+              <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Course and assignment platforms: strengths, weaknesses, and gaps</caption>
+              <thead>
+                <tr><th scope="col">Competitor</th><th scope="col">Strength</th><th scope="col">Weakness</th><th scope="col">Gap</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="comp-icon" aria-hidden="true"></span>GitHub Classroom</th><td>Assignments and autograding built on GitHub repositories.</td><td>Deprecated. GitHub ended the service on August 28, 2026, and moved classroom functions to partners.</td><td>Instructors need a replacement. This is an opening for a new platform.</td></tr>
+                <tr><th scope="row"><span class="comp-icon" aria-hidden="true"></span>Gradescope</th><td>Grading for code and written work, with rubrics.</td><td>Grades finished work. Does not teach or show how a student reasons.</td><td>Sees the final submission, not the learning behind it.</td></tr>
+                <tr><th scope="row"><span class="comp-icon" aria-hidden="true"></span>zyBooks</th><td>Structured coding practice with progress tracking.</td><td>Fixed textbook content. Does not work with the code a student writes with AI.</td><td>Practice is separate from the student's real assignments.</td></tr>
+                <tr><th scope="row"><span class="comp-icon" aria-hidden="true"></span>Codio</th><td>Browser-based coding environment with course content and autograding.</td><td>A full course platform. Does not explain what AI changed in a student's code.</td><td>No record of what a student struggles with across assignments.</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+          <p class="chart-note">AI tool rows: Product Vision report, "Competitive Analysis." Course platform rows: Final Project pitch deck.</p>
+
+          <p>AI learning tools are opt-in, so they don't follow a student through a semester-long journey. Their memory is built to improve the AI tool, not to show the student where they struggle. Course platforms each cover one piece of the whole: grading, practice, or the coding environment. None of them show how a student understands the AI-written code they submit.</p>
+        </section>
+
+
+        <!-- 7 · THE SOLUTION -->
+        <section class="cs-section" id="solution">
+          <span class="hand-label">7 · the solution</span>
+          <h2>Change Notes, from the student's side</h2>
+
+          <p>ChangeNotes is something students can look back on. It helps them track their progress and build confidence, and it supports a classroom where they can keep learning.</p>
+
+          <h3>How it works in four steps</h3>
+          <ol class="flow" aria-label="How Change Notes fits into a student's workflow">
+            <li><b>1 · Code with an AI tool</b>The student works in an IDE with an AI tool.</li>
+            <li><b>2 · Change Notes watches</b>It notices when AI changes the code.</li>
+            <li><b>3 · Review the diff</b>The student sees what changed and why.</li>
+            <li><b>4 · Answer a check question</b>A short question checks understanding, then the answer goes to the notebook.</li>
+          </ol>
+          <p class="chart-note">Diagram D1, "How Change Notes fits into a student's workflow." The four steps are the same as in the Product Vision report. Step 4 ends in the learning notebook.</p>
+
+          <h3>Core features</h3>
+          <ul>
+            <li>Diff view of AI-made changes</li>
+            <li>Comprehension check</li>
+            <li>Explanations on hover</li>
+            <li>Learning notebook (practice and mastery tracking)</li>
+          </ul>
+        </section>
+
+
+        <!-- 8 · IDEAS AND DIRECTION -->
+        <section class="cs-section" id="ideas">
+          <span class="hand-label">8 · ideas and direction</span>
+          <h2>Three ideas, then a change of direction</h2>
+
+          <div class="tree" aria-label="From three ideas to one direction">
+            <ol>
+              <li>Idea 1: Comprehension Diff. After an AI agent edits code, a git-style diff groups the changes by decision and flags changed assumptions. It asks 1–3 questions before the user accepts.</li>
+              <li>Idea 2: Skill-aware learning mode. A learning toggle keeps a skill map across sessions, leaves the parts the user should do based on their gaps, and gives instructors and managers a progress view.</li>
+              <li>Idea 3: Spec-first assistant. Before code is written, the developer states the expected behavior and edge cases in their own words. That spec stays in context and is used to test the AI’s code.</li>
+              <li><strong>Pivot:</strong> from reviewing AI changes to a learning notebook (practice and mastery tracking). Triggered by the pre-mortem and the expert interview.</li>
+            </ol>
+          </div>
+          <p class="chart-note">Diagram D2, "From three ideas to one direction." Shown as a list for screen readers and for the same reading order.</p>
+
+          <p>The direction changed through our expert interview and our pre-mortem analysis. We did not want to be a tool that would downgrade students’ ability to learn or write code, or one that makes them depend on tools they may or may not keep using. We wanted to empower students and support the learning environment.</p>
+        </section>
+
+
+        <!-- 9 · TESTING THE ASSUMPTIONS -->
+        <section class="cs-section" id="testing">
+          <span class="hand-label">9 · testing the assumptions</span>
+          <h2>What we tested, and what failed</h2>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Assumption verdicts</caption>
+              <thead>
+                <tr><th scope="col">Assumption</th><th scope="col">Verdict</th><th scope="col">What I learned</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1. Users care about learning</th><td><strong>Inconclusive</strong> (survey), with mixed prototype evidence</td><td>[[JESS WRITES — one sentence]]</td></tr>
+                <tr><th scope="row">2. APIs can be integrated</th><td><strong>Supported</strong> (expert interview)</td><td>The expert said the approach is technically feasible.</td></tr>
+                <tr><th scope="row">3. Feedback does not teach wrong things</th><td><strong>Risk confirmed.</strong> Concern found; design changed.</td><td>The pre-mortem surfaced a risk we had not planned for, and the design changed in response.</td></tr>
+                <tr><th scope="row">4. Students can find the notebook and practice mode</th><td><strong>Not supported</strong> for the notebook; <strong>largely supported</strong> for practice</td><td>We had devalued the notebook, the tasks could have been worded more efficiently, and we started in the IDE rather than the notebook, so users did not know the notebook existed the way they would in a real classroom.</td></tr>
+                <tr><th scope="row">5. Users answer questions instead of skipping them</th><td><strong>Not supported</strong> in the editor; <strong>supported</strong> in the notebook when a task asked them to practice</td><td>Hard to test in a usability session, since testers are not in a real learning context. The notebook tasks were built around these problems, so this needs a real classroom test.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="chart-note"><strong>Methods and success criteria</strong> (Assumption report, "Selected Assumptions"). 1: one-question survey and prototype test; success if over 50% say they always go back to understand the code. 2: expert interview and proof of concept; success if an expert confirms it. 3: pre-mortem; success if new areas of concern are found. 4: task-based usability test; success if over 50% find the notebook or practice features when prompted. 5: task-based prototype test with an open instruction; success if over 50% attempt the questions instead of skipping them.</p>
+
+          <h3>Survey: do you go back to understand AI code?</h3>
+          <div class="chart" role="group" aria-labelledby="chart3-title">
+            <h3 id="chart3-title">Chart 3: Survey, do you go back to understand AI code? (n = 13)</h3>
+            <p id="chart3-desc" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Bar chart of 13 responses. Every time: 6 (46 percent). Sometimes: 7 (54 percent). Never: 0 (0 percent).</p>
+            <div class="bar-row">
+              <span>Every time</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 46%"></div></div>
+              <span class="bar-value">6 (46%)</span>
+            </div>
+            <div class="bar-row">
+              <span>Sometimes</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--neutral" style="width: 54%"></div></div>
+              <span class="bar-value">7 (54%)</span>
+            </div>
+            <div class="bar-row">
+              <span>Never</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--neutral" style="width: 0%"></div></div>
+              <span class="bar-value">0 (0%)</span>
+            </div>
+            <p class="chart-note"><strong>Inconclusive.</strong> Our success criterion was over 50% for "every time," and the result was 46%. The survey was posted in public Slack channels, so social desirability bias is likely. The planned scale was Every time, Sometimes, Never, but the sessions used answer choices (a) to (d), so these Slack survey results are reported as they came in.</p>
+          </div>
+
+          <h3>Usability task ease ratings</h3>
+          <div class="chart" role="group" aria-labelledby="chart4-title">
+            <h3 id="chart4-title">Chart 4: Usability task ease ratings (1 to 7, n = 3)</h3>
+            <p id="chart4-desc" class="chart-note" style="margin-top:0">Heatmap of ease ratings from 1 (hard) to 7 (easy) for three participants across five tasks, with the average for each task. Darker cells are higher ratings. Ratings are also written in each cell.</p>
+            <table class="heat">
+              <thead>
+                <tr><th scope="col">Task</th><th scope="col">P1</th><th scope="col">P2</th><th scope="col">P3</th><th scope="col">Average</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1. Add top-3 checkouts function</th><td class="h-hi">6</td><td class="h-mid">5</td><td class="h-hi">6</td><td>5.7</td></tr>
+                <tr><th scope="row">2. Pull up what you learned</th><td class="h-hi">6</td><td class="h-hi">7</td><td class="h-hi">6</td><td>6.3</td></tr>
+                <tr><th scope="row">3. Practice concepts for midterm</th><td class="h-mid">4</td><td class="h-mid">6</td><td class="h-hi">7</td><td>5.7</td></tr>
+                <tr><th scope="row">4. Quick review of today's lesson</th><td class="h-hi">7</td><td class="h-hi">7</td><td class="h-hi">7</td><td>7.0</td></tr>
+                <tr><th scope="row">5. Judge progress on a concept</th><td class="h-lo">1</td><td class="h-hi">7</td><td class="h-hi">7</td><td>5.0</td></tr>
+              </tbody>
+            </table>
+            <p class="chart-note">Completion: P3 finished all five tasks without help. P1 and P2 did not complete Task 2. One of three participants (P1) answered the in-editor check-your-understanding questions.</p>
+          </div>
+
+          <p>Testers were not always able to find the notebook, even though it had three entry points. This could be a limitation of a hi-fi prototype that looked like VS Code. It could also be how we structured the task scenarios, since they did not start in the notebook.</p>
+        </section>
+
+
+        <!-- 10 · EXPERT INTERVIEW AND PRE-MORTEM -->
+        <section class="cs-section" id="expert">
+          <span class="hand-label">10 · expert and pre-mortem</span>
+          <h2>Outside input that changed the product</h2>
+
+          <h3>Expert interview</h3>
+          <p>We interviewed a software engineer and course instructor.</p>
+          <p>The expert said the notebook and the aggregated information were invaluable. He would like to keep students from using AI to answer the scaffolding questions. He also said the approach is technically feasible.</p>
+
+          <h3>Pre-mortem</h3>
+          <p class="chart-note">A thought exercise, not a forecast. We imagined the project had failed and wrote the headline that would have announced it.</p>
+          <p><strong>Entire Beginner Python class fails first midterm! Behind it all? ChangeNotes.</strong></p>
+          <p>After ChangeNotes was introduced, over half of the students failed their first handwritten midterm, something that had never happened before. They went in confident, but that confidence came from the AI tool. They understood the concepts, yet couldn't write basic code on their own.</p>
+
+          <h4>Reflection</h4>
+          <p>The headline made us rethink AI's role in ChangeNotes. Explaining AI-written code isn't the same as building the skill to write it. If the product centers on reviewing AI changes, students practice reading code more than writing it, and they feel they've learned more than they have. We shifted the focus to the learning side: the notebook, practice problems, and mastery tracking. Reviewing AI changes became a secondary feature. Our expert interview supported this, since the notebook was the most valuable part. Explanation-first helps students build understanding they can use without AI, and makes ChangeNotes more trustworthy to instructors.</p>
+        </section>
+
+
+        <!-- 11 · BUSINESS MODEL -->
+        <section class="cs-section" id="business">
+          <span class="hand-label">11 · business model</span>
+          <h2>Who might pay, and what is still open</h2>
+
+          <ul>
+            <li><strong>Students:</strong> freemium</li>
+            <li><strong>Employers:</strong> per-seat licenses</li>
+            <li><strong>Universities and bootcamps:</strong> per-course or per-department licenses</li>
+          </ul>
+          <p class="chart-note">This is a hypothesis, not a validated model.</p>
+
+          <p>Schools and bootcamps will pay for one focused place to share information and tools. Canvas, Gradescope, Codio and similar tools each answer part of the problem. A more cohesive platform could support students even more.</p>
+
+          <div class="chart" role="group" aria-labelledby="chart5-title">
+            <h3 id="chart5-title">Chart 5: Reference price points for AI code review tools</h3>
+            <p id="chart5-desc" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Price reference bars. CodeRabbit: 24 to 72 dollars per user per month. Greptile: 30 dollars per seat per month.</p>
+            <div class="bar-row">
+              <span>CodeRabbit</span>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--neutral" style="left: 30%; width: 60%; background: var(--moss)"></div></div>
+              <span class="bar-value">$24–72</span>
+            </div>
+            <div class="bar-row">
+              <span>Greptile</span>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--neutral" style="width: 37.5%"></div></div>
+              <span class="bar-value">$30</span>
+            </div>
+            <p class="chart-note" style="font-size:.9rem">Scale: $0 to $80 per user (or seat) per month. CodeRabbit is shown as a range. Pricing as listed on the vendors' pricing pages, accessed Oct. 2026.</p>
+            <p class="chart-note"><strong>These are AI code review tools, not learning tools.</strong> We use them only as reference points for price.</p>
+          </div>
+        </section>
+
+
+        <!-- 12 · FEASIBILITY -->
+        <section class="cs-section" id="feasibility">
+          <span class="hand-label">12 · feasibility</span>
+          <h2>What could be built, and what might go wrong</h2>
+
+          <h3>Technical plan</h3>
+          <ul>
+            <li>Git-style diffs of AI-made changes</li>
+            <li>VS Code extension (first platform)</li>
+            <li>LLM for explanations and quizzes</li>
+          </ul>
+          <p>Platform plan: VS Code first, then JetBrains.</p>
+
+          <h3>Risks</h3>
+          <p>The main risk is that AI code can look right while being wrong. One researcher we interviewed found AI answers that looked coherent but described something different from what they intended, and caught the error only because they already knew the material. Students may also skip or dislike the checks, since some users just want the work done, so we need to test whether the checks are worth the time. The expert added two more: explanations about architecture are riskier than explanations of basic syntax, and running a frontier model on every review would be expensive.</p>
+        </section>
+
+
+        <!-- 13 · PROTOTYPE -->
+        <section class="cs-section" id="prototype">
+          <span class="hand-label">13 · prototype</span>
+          <h2>Two iterations of the prototype</h2>
+
+          <p>Iteration 1 put ChangeNotes in an IDE side panel, the first screen testers saw. Iteration 2 made the notebook the primary surface, added student onboarding, and dropped junior developers and managers as a target group.</p>
+
+          <div class="figure-pair">
+            <figure class="shot">
+              <img src="images/changenotes/v1-ide.png" alt="Iteration 1 editor: a VS Code-style IDE with a Python file and the ChangeNotes panel waiting for an AI session." />
+              <figcaption>Iteration 1: the editor with the ChangeNotes panel (the first screen testers saw)</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="images/changenotes/v2-onboarding.png" alt="Iteration 2 onboarding: a welcome dialog asking a new student for a class code, shown over the notebook." />
+              <figcaption>Iteration 2: student onboarding over the notebook (students only)</figcaption>
+            </figure>
+          </div>
+
+          <p><span class="needs">[[NEEDS LIVE PROTOTYPE LINK]]</span> <span class="needs">[[NEEDS DEMO VIDEO]]</span></p>
+          <p class="chart-note">The demo file is a .mov. Ask before hosting or embedding it, since it is large.</p>
+
+          <h3>Usability test tasks</h3>
+          <ol>
+            <li>Add the top-3 checkouts function.</li>
+            <li>Pull up what you learned.</li>
+            <li>Practice concepts for the midterm.</li>
+            <li>Do a quick review of today's lesson.</li>
+            <li>Judge your progress on a concept.</li>
+          </ol>
+          <p class="chart-note"><span class="needs">[[NEEDS SOURCE — confirm the task wording against the Assumption report, "Usability Test"]]</span></p>
+        </section>
+
+
+        <!-- 14 · MY ROLE AND REFLECTION -->
+        <section class="cs-section" id="reflection">
+          <span class="hand-label">14 · my role and reflection</span>
+          <h2>What I did, and what I would change</h2>
+
+          <p>I ran most of the meetings, split up the work, and was the main decision maker. I ran one interview, one usability test, and led the review sessions where we wrote the protocols.</p><p>I learned how a product can change, how to reformat my vision of a product, and how to recover from that kind of transformation.</p><p>With another month, I would test how the notebook performs in a classroom setting, and what students would reflect on most.</p>
+        </section>
+
+
+        <!-- 15 · NEXT STEPS -->
+        <section class="cs-section" id="next">
+          <span class="hand-label">15 · next steps</span>
+          <h2>What comes next</h2>
+
+          <p>Next steps include implementing assignment submissions and more.</p>
+
+          <ul>
+            <li>Build a low-fidelity prototype that addresses the 10 recommendations from testing.</li>
+            <li>Retest Assumptions 3 and 5.</li>
+            <li>Rerun the survey using an anonymous form.</li>
+            <li>Next direction: a notebook-first MVP.</li>
+          </ul>
+        </section>
+
+
+        <!-- 16 · AI USE DISCLOSURE -->
+        <section class="cs-section" id="ai-use">
+          <span class="hand-label">16 · AI use disclosure</span>
+          <h2>How we used AI tools</h2>
+
+          <ul>
+            <li><strong>Claude (Opus):</strong> ideation, rewording, research organization, and the prototype prompt.</li>
+            <li><strong>ChatGPT:</strong> grammar and reference check.</li>
+          </ul>
+          <div class="prompt-block">
+            <p><strong>[[JESS CONFIRMS — this statement, and where human judgment was applied]]</strong></p>
+            <p>Source material: Product Vision report, "GenAI Declaration"; Opportunity and Assumption reports, "Prompts."</p>
+          </div>
+        </section>
+
+
+        <!-- 17 · REFERENCES -->
+        <section class="cs-section" id="references">
+          <span class="hand-label">17 · references</span>
+          <h2>Sources</h2>
+
+          <p><span class="needs">[[JESS PICKS — which sources stay on the page, and the citation style (APA or your preference)]]</span></p>
+          <ul>
+            <li>Stack Overflow. “AI.” 2025 Stack Overflow Developer Survey, July 2025, survey.stackoverflow.co/2025/ai.</li>
+            <li>Stack Overflow, "Technology" section. <span class="needs">[[NEEDS SOURCE — full citation]]</span></li>
+            <li>Shen, Judy Hanwen, and Alex Tamkin. “How AI Assistance Impacts the Formation of Coding Skills.” Anthropic, 29 Jan. 2026, www.anthropic.com/research/AI-assistance-coding-skills. <span class="needs">[[NEEDS VERIFICATION — the 65%+ figure in the Opportunity report, Idea 1, is not in the Product Vision report; check it against the paper (brief Section 8, item 5)]]</span></li>
+            <li>Brynjolfsson, Erik, et al. “Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence.” Stanford Digital Economy Lab, Nov. 2025, digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf.</li>
+            <li>CodeRabbit pricing page. Accessed Oct. 2026.</li>
+            <li>Greptile pricing page. Accessed Oct. 2026.</li>
+          </ul>
+          <p class="chart-note">Keep the access dates from October 2026, as the source reports have them.</p>
+        </section>
+
+
+        <!-- NEXT PROJECT -->
+        <section class="cs-section" id="next-project">
+          <div class="next-project reveal" style="margin-top: 40px;">
+            <div>
+              <span class="hand-label">next up</span>
+              <h3 style="margin:0;">ctrl^shift</h3>
+            </div>
+            <a class="btn btn--primary" href="ctrl-shift.html">View project →</a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+
+  <footer class="site-footer" style="margin-top: 64px;">
+    <div class="container">
+      <span>© <span data-year>2026</span> Jessica Donoho · Ypsilanti, MI</span>
+      <span><a href="projects.html">← all projects</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

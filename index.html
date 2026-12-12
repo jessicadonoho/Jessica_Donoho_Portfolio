@@ -35,11 +35,12 @@
   <!-- Fonts: Literata (headings), Nunito (body), Playpen Sans (handwriting) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Nunito:wght@400;600;700;800&family=Playpen+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,300..500&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Nunito:wght@400;600;700;800&family=Playpen+Sans:wght@400..700&family=VT323&display=swap" rel="stylesheet" />
 
   <!-- All styling lives here -->
   <link rel="stylesheet" href="css/html_reset.css"/>
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/home.css" />
 </head>
 
 <body>
@@ -72,293 +73,164 @@
   </header>
 
 
-  <main id="main">
+  <main id="main" class="home2">
 
     <!-- ====================================================================
-         HERO
+         HERO (poster): name over one of my photos, ticket fine print, leaf shadows
          ==================================================================== -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-copy reveal">
-          <!-- First in the markup so it floats beside the headline on phones -->
-          <figure class="polaroid tilt-right taped hero-portrait">
-            <img src="images/photos/jessica_d-hero.jpg" alt="Portrait of Jessica Donoho" width="1100" height="822" />
-            <figcaption>okinawa, jp</figcaption>
-          </figure>
-          <span class="hand-label">hi there, i'm jess!</span>
-          <h1>I research how people <span class="wave">really</span> work, then help teams build for it.</h1>
-          <p class="lede">
-            UX researcher and product-minded designer at the University of Michigan
-            School of Information.
-          </p>
-          <ul class="chips">
-            <li class="chip">Behavioral Science</li>
-            <li class="chip">Strategic Positioning</li>
-            <li class="chip">Building Consumer Trust</li>
-            <!-- <li class="chip">Health</li>
-            <li class="chip">Entertainment</li> -->
-          </ul>
-        </div>
-      </div>
+    <section class="hero--poster hp-hero" id="hero">
+      <!-- Leaf shadows (komorebi): drift a few pixels; the cursor nudges them. See main.js "REDESIGN". -->
+      <div class="leaves" aria-hidden="true"><i class="far"></i><i class="near"></i></div>
 
-      <!-- Rolling hills at the bottom of the hero -->
-      <svg class="hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 70 C 240 10, 420 110, 720 60 S 1200 20, 1440 70 V120 H0Z" fill="#C3CCBD" />
-        <path d="M0 95 C 300 55, 520 125, 860 85 S 1260 70, 1440 95 V120 H0Z" fill="#EDE4D0" />
-      </svg>
-    </section>
-
-
-    <!-- ====================================================================
-         WORK — PROJECT CARDS
-         To add a project: copy one <article class="project"> … </article>
-         block and change the text, link, and image. Add "project--flip" to
-         the class to put the image on the right instead of the left.
-         ==================================================================== -->
-    <section class="section section--tinted" id="work">
-      <div class="container">
-        <div class="work-head">
-          <div>
-            <span class="hand-label">selected work</span>
-            <h2>Projects</h2>
+      <div class="container hero-grid">
+        <div class="hero-name">
+          <h1 class="jess" id="hero-name"><em>Jessica</em><span>Donoho</span></h1>
+          <h2 class="tagline">I research how people really work, then help teams build for it.</h2>
+          <!-- Old lede, kept here in case you want it back:
+          <p class="lede">UX researcher and product-minded designer at the University of Michigan
+            School of Information. With my background in behavioral science, I'm well
+            positioned for positions that involve strategic positioning and building consumer trust.</p> -->
+          <div class="hero-links">
+            <a class="btn btn--primary" href="https://www.linkedin.com/in/jessica-donoho/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21H9z"/></svg>LinkedIn</a>
+            <a class="btn btn--ghost" href="https://www.flickr.com/photos/201592639@N07/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="12" r="4.5"/><circle cx="17.5" cy="12" r="4.5" opacity=".55"/></svg>Flickr</a>
           </div>
-          <a href="projects.html">See all projects →</a>
+          <!-- Ticket-style fine print. Edit the lines as things change. -->
+          <div class="ticket">
+            <dl>
+              <dt>vol. 01</dt><dd>UX research &amp; design portfolio</dd>
+              <dt>school</dt><dd>M.S. Information, University of Michigan</dd>
+              <dt>class of</dt><dd>2027</dd>
+              <dt>based in</dt><dd>Ypsilanti, MI</dd>
+            </dl>
+            <div class="barcode"><svg id="barcode" viewBox="0 0 92 38" aria-hidden="true"></svg>No. 2027</div>
+          </div>
         </div>
 
-        <div class="projects">
+        <!-- Hero photo: one of my own photos. The name's letters turn cream where they cross it. -->
+        <figure class="hero-photo">
+          <div class="frame"><img src="images/photos/hero-leaf.jpg" alt="Sunlight falling across a large taro leaf in a dark forest, photographed by Jessica" /></div>
+          <div class="bfly" id="bfly" aria-hidden="true"><span class="l"></span><span class="r"></span></div>
+        </figure>
+      </div>
 
-          <!-- ---------- PROJECT 1: The Trevor Project (featured) ----------
-               No .reveal: it starts partly on the first screen, and fading it in
-               would leave a blank band on short laptop screens. -->
-          <article class="project project--link">
-            <div class="project-media">
-              <span class="badge">FEATURED</span>
-              <figure class="polaroid tilt-left">
-                <!-- Thumbnail: images/trevor/cover.png -->
-                <img style="object-fit: cover; object-position: left" src="images/trevor/dash_overview.png" alt="Redesigned crisis-monitoring dashboard for The Trevor Project" />
-                <figcaption>summer 2026 internship</figcaption>
-              </figure>
-            </div>
+    </section>
+
+
+    <!-- ====================================================================
+         PROJECTS: torn photo strip on the left, cards on the right
+         ==================================================================== -->
+    <section class="hp-split" id="work">
+      <div class="hp-strip" aria-hidden="true"><div><i></i><img src="images/redesign/boat.jpg" alt="" /></div></div>
+      <div class="hp-panel">
+        <h2>Projects</h2>
+        <div class="pcards">
+          <a class="pcard pcard--feat" href="trevor-project.html">
+            <span class="badge">FEATURED</span><img src="images/redesign/trevor.webp" alt="Redesigned crisis-monitoring dashboard for The Trevor Project" loading="lazy" />
             <div>
-              <p class="kicker">The Trevor Project · Internship</p>
-              <h3><a class="project-link" href="trevor-project.html">Running a dashboard redesign for crisis-support supervisors</a></h3>
-              <p>
-                I planned and coordinated the redesign of an internal monitoring dashboard,
-                from interviews and heuristic reviews through prioritization, prototyping, and
-                usability testing.
-              </p>
-              <ul class="chips">
-                <li class="chip">Product workflow</li>
-                <li class="chip">UX Research</li>
-                <li class="chip">Prioritization</li>
-                <li class="chip">Design systems</li>
-              </ul>
+              <p class="kicker">The Trevor Project · UX Design Intern</p>
+              <h3 class="h3-like">Running a dashboard redesign for crisis-support supervisors</h3>
+              <p>I planned and coordinated the redesign of an internal monitoring dashboard, from interviews and heuristic reviews through prioritization, prototyping, and usability testing.</p>
+              <dl class="nums"><div><dt>8</dt><dd>new features handed to the development team</dd></div><div><dt>6.7/7</dt><dd>ease-of-learning rating</dd></div></dl>
               <span class="project-cta" aria-hidden="true">Read the case study <span>→</span></span>
             </div>
-          </article>
-
-          <!-- ---------- PROJECT 2: ctrl^shift ---------- -->
-          <article class="project project--link project--flip reveal">
-            <div class="project-media">
-              <figure class="polaroid tilt-right taped">
-                <img src="images/ctrl-shift/overview.png" alt="ctrl^shift app screens: home, onboarding, and user analysis" />
-                <figcaption>ctrl^shift</figcaption>
-              </figure>
-            </div>
+          </a>
+          <a class="pcard" href="overcome.html">
+            <img src="images/redesign/overcome.webp" alt="Three Overcome app screens: the home screen at lunchtime, the virtual pet Finn, and the Community tab" loading="lazy" />
             <div>
-              <p class="kicker">Interaction Design</p>
-              <h3><a class="project-link" href="ctrl-shift.html">ctrl^shift</a></h3>
-              <p>An app that helps people see past their social media algorithm. Two rounds of usability testing surfaced six defects, from confusing labels to hard-to-find features, and I resolved them all.</p>
-              <ul class="chips">
-                <li class="chip">IxD</li>
-                <li class="chip">Digital wellbeing</li>
-              </ul>
+              <p class="kicker">SI 684 · Health behavior change</p>
+              <h3 class="h3-like">Overcome: turning post-meal moments into movement habits</h3>
+              <p>A mobile app concept for people with prediabetes that turns the 30 minutes after a meal into a walk, with a virtual pet, small group challenges, and gentle goal setting.</p>
+              <dl class="nums"><div><dt>3</dt><dd>behavior-change features grounded in theory</dd></div><div><dt>4</dt><dd>core user flows designed</dd></div></dl>
               <span class="project-cta" aria-hidden="true">Read the case study <span>→</span></span>
             </div>
-          </article>
-
-          <!-- ---------- PROJECT 3: Focus Friend ---------- -->
-          <article class="project project--link reveal">
-            <div class="project-media">
-              <figure class="polaroid tilt-left taped taped--pink">
-                <img src="images/refocus/cover.png" alt="Three Focus Friend screens: the Focus Areas toggles, the bean's room with the Focus button, and the Goals clipboard" />
-                <figcaption>focus friend: refocus</figcaption>
-              </figure>
-            </div>
+          </a>
+          <a class="pcard" href="changenotes.html">
+            <img src="images/redesign/changenotes.webp" alt="Change Notes prototype: a code editor with the ChangeNotes side panel" loading="lazy" />
             <div>
-              <p class="kicker">UX Design · Untested concept</p>
-              <h3><a class="project-link" href="refocus.html">Focus Friend: Refocus</a></h3>
-              <p>Why do people stop opening a focus app they love? Research, competitive analysis, and new goals, badges, and focus areas to keep motivation going.</p>
-              <ul class="chips">
-                <li class="chip">Habit design</li>
-                <li class="chip">Research</li>
-              </ul>
+              <p class="kicker">SI 511 · Product Manager</p>
+              <h3 class="h3-like">Change Notes: a platform for programming classrooms</h3>
+              <p>A digital notebook and IDE extension that helps students build real understanding of their course concepts as AI changes how they learn.</p>
+              <dl class="nums"><div><dt>5</dt><dd>interviews to find the problem</dd></div><div><dt>5</dt><dd>usability tests on the prototype</dd></div></dl>
               <span class="project-cta" aria-hidden="true">Read the case study <span>→</span></span>
             </div>
-          </article>
-
+          </a>
+          <a class="pcard" href="ctrl-shift.html">
+            <img src="images/redesign/ctrlshift.webp" alt="ctrl^shift app screens: welcome, home, and user analysis" loading="lazy" />
+            <div>
+              <p class="kicker">Interaction Design · UX Designer / Researcher</p>
+              <h3 class="h3-like">ctrl^shift</h3>
+              <p>A companion app that lets people see past their social media algorithm and decide how they spend their time.</p>
+              <dl class="nums"><div><dt>6</dt><dd>usability defects found and resolved</dd></div><div><dt>2</dt><dd>rounds of usability testing</dd></div></dl>
+              <span class="project-cta" aria-hidden="true">Read the case study <span>→</span></span>
+            </div>
+          </a>
+          <a class="pcard" href="refocus.html">
+            <img src="images/redesign/refocus.webp" alt="Three Focus Friend screens: goals, the bean’s room, and badges" loading="lazy" />
+            <div>
+              <p class="kicker">Independent concept · UX Designer</p>
+              <h3 class="h3-like">Focus Friend: Refocus</h3>
+              <p>Why do people stop opening a focus app they love? I researched why motivation drops off and designed goals, badges, and focus areas to bring them back.</p>
+              <dl class="nums"><div><dt>~4</dt><dd>weeks, from user comments to final screens</dd></div><div><dt>3</dt><dd>new features: goals, badges, focus areas</dd></div></dl>
+              <span class="project-cta" aria-hidden="true">Read the case study <span>→</span></span>
+            </div>
+          </a>
         </div>
+        <p class="hp-more"><a href="projects.html">See all projects →</a> <span>·</span> <a href="coding.html">Coding projects →</a></p>
       </div>
     </section>
 
 
     <!-- ====================================================================
-         ABOUT
+         PHOTO ROLL: two stacked prints with camera-style text
+         Photos and captions are listed in main.js ("REDESIGN · photo roll").
          ==================================================================== -->
-    <section class="section" id="about">
-      <div class="container grid-2">
-        <div class="about-text reveal">
-          <span class="hand-label">a little about me</span>
-          <h2>From classrooms in Okinawa to UX research</h2>
-          <p>
-            Before grad school I spent two years in Okinawa as an Assistant Language Teacher
-            with the JET Program. Running a classroom taught me to pay close attention to
-            people: noticing where they get stuck and changing plans on the fly.
-          </p>
-          <p>
-            Now I'm a Master's student at the University of Michigan School of Information,
-            focusing on UX research and human-computer interaction. I'm drawn to
-            research-driven teams, where good research can make a real difference in people's day.
-          </p>
-          <p>
-            Away from the laptop I'm writing, doing fiber arts, reading manga, or out with my
-            camera. I picked up photography while exploring villages in Japan, and that's where
-            this site's look comes from.
-          </p>
-        </div>
+    <section class="hp-photos" id="photos">
+      <h2>Photo roll</h2>
+      <p class="hp-sub">Some photos from my walks.</p>
+      <div class="stack" id="stack" tabindex="0" aria-label="Photo gallery. Use the left and right arrow keys to change photos.">
+        <figure class="print back" id="print-b"><img src="images/photos/photoex2.jpg" alt="" /><div class="osd"><div><span class="fno"></span><span class="cnt"></span></div><div><span class="cap"></span><span class="stamp">roll 01</span></div></div></figure>
+        <figure class="print front" id="print-a"><img src="images/photos/photoex1.jpg" alt="a hand grabbing a crab" /><div class="osd"><div><span class="fno"></span><span class="cnt"></span></div><div><span class="cap"></span><span class="stamp">roll 01</span></div></div></figure>
+      </div>
+      <div class="keys">
+        <button type="button" id="roll-prev">&#9664; PREV</button>
+        <button type="button" id="roll-info" aria-pressed="false">INFO</button>
+        <button type="button" id="roll-next">NEXT &#9654;</button>
+      </div>
+      <p class="roll-caption"><span id="roll-cap">frame 01 · okinawa</span> · <a href="https://www.flickr.com/photos/201592639@N07/" target="_blank" rel="noopener">More on Flickr ↗</a></p>
+    </section>
 
+
+    <!-- ====================================================================
+         ABOUT: torn peacock strip, bio, "currently" note, contact
+         ==================================================================== -->
+    <section class="hp-split" id="about">
+      <div class="hp-strip hp-strip--peacock" aria-hidden="true"><div><i></i><img src="images/redesign/peacock.jpg" alt="" /></div></div>
+      <div class="hp-panel hp-about">
+        <h2>About Me</h2>
+        <div>
+          <p>Before grad school I spent two years in Okinawa as an Assistant Language Teacher with the JET Program. Running a classroom taught me to pay close attention to people: noticing where they get stuck and changing plans on the fly.</p>
+          <p>Now I'm a Master's student at the University of Michigan School of Information, focusing on UX research and human-computer interaction. I'm drawn to research-driven teams, where good research can make a real difference in people's day.</p>
+          <p>Away from the laptop I'm writing, doing fiber arts, reading manga, or out with my camera. I picked up photography while exploring villages in Japan, and that's where this site's look comes from.</p>
+        </div>
         <!-- Sticky note: edit this list as things change -->
-        <aside class="note-card taped reveal" aria-label="Currently">
+        <aside class="hp-note" aria-label="Currently">
           <h3>currently…</h3>
           <ul>
             <li>M.S. Information @ UMSI, class of 2027</li>
             <li>GSI for <em>Designing Complex Websites</em></li>
             <li>Practicing Japanese (JLPT N3)</li>
-            <li>Looking for UX research and product roles</li>
+            <li>Looking for UX research and design roles</li>
           </ul>
         </aside>
-      </div>
-    </section>
-
-
-    <!-- ====================================================================
-         PHOTO ROLL — film-strip gallery
-         Save photos as images/photos/photo-01.jpg … photo-06.jpg
-         (landscape, ~1200px wide works well). Add or remove <figure> blocks
-         to change how many show. Edit the captions to match your photos.
-         ==================================================================== -->
-    <section class="section section--tinted" id="photos">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="hand-label">off the clock</span>
-          <h2>Photo roll</h2>
-          <p>Some photos from my walks. Scroll sideways to see more.</p>
-        </div>
-
-        <div class="film-strip reveal">
-          <div class="film-frames" tabindex="0" aria-label="Photo gallery, scrolls horizontally">
-            <figure><img src="images/photos/photoex1.jpg" alt="a hand grabbing a crab" loading="lazy" /><figcaption>frame 01 · okinawa</figcaption></figure>
-            <figure><img src="images/photos/photoex2.jpg" alt="window with curtains" loading="lazy" /><figcaption>frame 02 · village walk</figcaption></figure>
-            <figure><img src="images/photos/photoex3.jpg" alt="busan intersection with two people talking" loading="lazy" /><figcaption>frame 03 · busan intersection</figcaption></figure>
-            <figure><img src="images/photos/photoex4.jpg" alt="curled up dead leaf" loading="lazy" /><figcaption>frame 04 · near winter</figcaption></figure>
-            <figure><img src="images/photos/photoex5.jpg" alt="boat in a jungle overgrown with foliage" loading="lazy" /><figcaption>frame 05 · jungle boat</figcaption></figure>
-            <figure><img src="images/photos/photoex6.jpg" alt="flowers at a flower stand" loading="lazy" /><figcaption>frame 06 · for a lover</figcaption></figure>
-            <figure><img src="images/photos/photoex7.jpg" alt="building with cute grafiti" loading="lazy" /><figcaption>frame 07 · seoul city walk</figcaption></figure>
-
-          </div>
-        </div>
-
-        <div class="photo-roll-foot">
-          <span class="exif">roll 01 · 7 exposures</span>
-          <a class="btn btn--ghost" href="https://www.flickr.com/photos/201592639@N07/" target="_blank" rel="noopener">More on Flickr ↗</a>
+        <div class="hp-contact" id="contact">
+          <b>Let's make something thoughtful together</b>
+          <a href="mailto:jdonoho@umich.edu">jdonoho@umich.edu</a>
+          <button class="copy-email" type="button" data-copy="jdonoho@umich.edu" aria-live="polite">Copy email</button>
+          <a href="https://www.linkedin.com/in/jessica-donoho/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
         </div>
       </div>
     </section>
-
-
-    <!-- ====================================================================
-         EXPERIENCE — "trail" timeline + education
-         Add class="is-now" to an <li> to give it an orange (current) marker.
-         Newest roles go at the top.
-         ==================================================================== -->
-    <section class="section" id="experience">
-      <div class="container grid-2" style="align-items: start;">
-        <div class="reveal">
-          <span class="hand-label">the trail so far</span>
-          <h2>Experience</h2>
-          <ol class="trail">
-            <li class="is-now">
-              <span class="when">Aug 2026 – present</span>
-              <h3>Graduate Student Instructor · UMSI</h3>
-              <p>GSI for Designing Complex Websites.</p>
-            </li>
-            <li>
-              <span class="when">Summer 2026</span>
-              <h3>UX Design Intern · The Trevor Project</h3>
-              <p>Planned and co-led the redesign of an internal crisis-monitoring dashboard: interviews, heuristic evaluation, prioritization, design system, and hi-fi prototype.</p>
-            </li>
-            <li>
-              <span class="when">Sept 2025 – May 2026</span>
-              <h3>Event Ambassador · UMSI Student Affairs</h3>
-              <p>Represented the graduate program at recruitment events, advising prospective students.</p>
-            </li>
-            <li>
-              <span class="when">Aug 2023 – Aug 2025</span>
-              <h3>Assistant Language Teacher · JET Program</h3>
-              <p>Managed the World Classroom platform and coordinated four cultural exchange events in Okinawa.</p>
-            </li>
-          </ol>
-        </div>
-
-        <div class="reveal">
-          <span class="hand-label">school</span>
-          <h2>Education</h2>
-          <div class="edu-card">
-            <h3>M.S. Information · University of Michigan</h3>
-            <p>Human-Computer Interaction · Aug 2025 – May 2027</p>
-          </div>
-          <div class="edu-card">
-            <h3>B.S. Cognitive Science · UC Davis</h3>
-            <p>Graduated June 2023</p>
-          </div>
-
-          <span class="hand-label" style="margin-top: 16px;">toolkit</span>
-          <ul class="chips">
-            <li class="chip">User interviews</li>
-            <li class="chip">Heuristic evaluation</li>
-            <li class="chip">Usability testing</li>
-            <li class="chip">Agile / Scrum</li>
-            <li class="chip">Roadmapping</li>
-            <li class="chip">Figma &amp; FigJam</li>
-            <li class="chip">Design systems</li>
-            <li class="chip">HTML / CSS</li>
-            <li class="chip">Japanese (N3)</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ====================================================================
-         CONTACT
-         ==================================================================== -->
-    <section class="section" id="contact" style="padding-top: 0;">
-      <div class="container">
-        <div class="contact-card reveal">
-          <span class="hand-label">say hello!</span>
-          <h2>Let's make something thoughtful together</h2>
-          <p>I'm looking for UX research and product roles at user-obsessed, research-driven companies in tech, health, and entertainment. I'd love to hear from you.</p>
-          <div class="contact-links">
-            <a href="mailto:jdonoho@umich.edu">jdonoho@umich.edu</a>
-            <button class="copy-email" type="button" data-copy="jdonoho@umich.edu" aria-live="polite">Copy email</button>
-            <a href="https://www.linkedin.com/in/jessica-donoho/" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="https://www.flickr.com/photos/201592639@N07/" target="_blank" rel="noopener">Flickr ↗</a>
-            <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
 

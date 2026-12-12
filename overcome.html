@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!--
+  ==========================================================================
+  CASE STUDY — Overcome (SI 684 group design project, Fall 2026)
+  Content from the team's final write-up and final presentation.
+
+  PAGE MAP (each section has an id; the sidebar links to them):
+    #overview      tl;dr and the numbers behind the problem
+    #problem       why prediabetes is easy to ignore
+    #process       how the project ran, from problem to hi-fi
+    #features      the four core flows
+    #decisions     behavior-change features: theory, alternatives, tradeoffs
+    #screens       final screens
+    #reflection    what we learned and next steps
+
+  IMAGES: all live in images/overcome/ (exported from the team Figma file).
+  ==========================================================================
+-->
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overcome — Jessica Donoho</title>
+  <meta name="description" content="Overcome, a mobile app concept for people with prediabetes that turns the 30 minutes after a meal into a walk, using a virtual pet, small group challenges, and gentle intention setting." />
+  <link rel="icon" href="images/favicon.ico" sizes="any" />
+  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,300..500&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Nunito:wght@400;600;700;800&family=Playpen+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/html_reset.css"/>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- ======================================================================
+       SITE HEADER (same as index.html; links point back to the home page)
+       ====================================================================== -->
+  <header class="site-header">
+    <a class="skip-link" href="#main">Skip to Main</a>
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html">
+        <img src="images/logo.png" alt="" width="34" height="34" />
+        jess donoho
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="coding.html">Code</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main id="main">
+
+    <!-- ====================================================================
+         CASE STUDY HERO
+         ==================================================================== -->
+    <section class="cs-hero">
+      <div class="container">
+        <a class="back" href="projects.html">← all projects</a>
+
+        <span class="hand-label">course project · SI 684</span>
+        <h1>Overcome: turning post-meal moments into movement habits</h1>
+        <p class="lede">
+          Prediabetes has no pain or symptoms, so it's easy to ignore. But light movement in the
+          30 minutes after a meal helps steady blood sugar. Our team designed a mobile app that gives
+          people an immediate reason to move: a virtual pet, small group challenges, and gentle goals.
+        </p>
+
+        <div class="meta-grid">
+          <div>
+            <p class="meta-label">My role</p>
+            <p>TODO: your role</p><!-- TODO: say what you personally owned on this project -->
+          </div>
+          <div>
+            <p class="meta-label">Team</p>
+            <p>Victor Fang, Mousa Alhazmi, Monica Cichon, Victoria M F Ribeiro, and me</p>
+          </div>
+          <div>
+            <p class="meta-label">Timeline</p>
+            <p>Fall 2026<br />one semester</p>
+          </div>
+          <div>
+            <p class="meta-label">Tools</p>
+            <p>Figma · FigJam</p>
+          </div>
+        </div>
+
+        <figure class="shot reveal">
+          <img src="images/overcome/cover.webp" alt="Three Overcome screens: the home screen at lunchtime, the virtual pet Finn with health bars, and the Community tab" />
+          <figcaption>Home, the pet, and Community from the hi-fi prototype</figcaption>
+        </figure>
+
+        <div class="callout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v4M12 16h.01" /></svg>
+          <p style="margin:0;">This is a course concept. We haven't yet tested it with people at risk of prediabetes; that's the next step.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="container cs-layout">
+
+      <nav class="toc" aria-label="Case study sections">
+        <span class="hand-label">trail map</span>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#features">Core flows</a></li>
+          <li><a href="#decisions">Design decisions</a></li>
+          <li><a href="#screens">Final screens</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+
+      <article>
+
+        <!-- 01 · OVERVIEW -->
+        <section class="cs-section" id="overview">
+          <span class="hand-label">01 · overview</span>
+          <h2>About the project</h2>
+          <div class="tldr reveal">
+            <h3>tl;dr</h3>
+            <p>
+              People with prediabetes need an immediate reason to move after meals, because the
+              condition has no symptoms to remind them. Overcome links movement to a cue they already
+              have, eating, and rewards it right away with a happy pet, shared group progress, and
+              collectible stickers.
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat reveal"><div class="num">2 in 5</div><p class="label">American adults have prediabetes</p><p>And about 80% of them don't know it, because it's entirely asymptomatic (CDC, 2026).</p></div>
+            <div class="stat reveal"><div class="num">70%</div><p class="label">may develop Type 2 diabetes</p><p>Up to 70% of people with prediabetes develop it in their lifetime without changes (Lalani &amp; Mathioudakis, 2026).</p></div>
+            <div class="stat reveal"><div class="num">30 min</div><p class="label">after a meal</p><p>Light movement in this window helps stabilize blood sugar. It became our target behavior.</p></div>
+          </div>
+        </section>
+
+
+        <!-- 02 · PROBLEM -->
+        <section class="cs-section" id="problem">
+          <span class="hand-label">02 · problem</span>
+          <h2>A reversible condition people don't feel</h2>
+          <p>
+            Prediabetes is the most important time to prevent Type 2 diabetes, because it can be
+            reversed. The barrier isn't information; it's psychological and environmental. With no pain
+            or warning signs, people keep their usual routines. By the time someone is diagnosed with
+            Type 2 diabetes, high blood sugar may already have caused lasting damage to nerves and the heart.
+          </p>
+          <p>
+            Standard step counters and health apps often don't change daily routines for this group,
+            because they lean on distant medical risks. We set out to give people a real-time cue to move
+            from resting after a meal to light activity.
+          </p>
+          <div class="tldr reveal">
+            <h3>target behavior</h3>
+            <p>Take a short walk, or any light activity, within 30 minutes after eating.</p>
+          </div>
+        </section>
+
+
+        <!-- 03 · PROCESS -->
+        <section class="cs-section" id="process">
+          <span class="hand-label">03 · process</span>
+          <h2>From problem statement to hi-fi prototype</h2>
+          <ol class="phases">
+            <li class="reveal"><h3>Problem framing</h3><p>Narrowed from newly diagnosed Type 2 diabetes to prediabetes and post-meal movement.</p></li>
+            <li class="reveal"><h3>Brainstorm &amp; theory</h3><p>Mapped ideas in FigJam to behavior-change theory constructs.</p></li>
+            <li class="reveal"><h3>Causal pathway</h3><p>Diagrammed how each feature should lead to the target behavior.</p></li>
+            <li class="reveal"><h3>Lo-fi, two rounds</h3><p>Two lo-fi prototypes to work out the flows and features.</p></li>
+            <li class="reveal"><h3>Hi-fi prototype</h3><p>A clickable hi-fi prototype in Figma covering four core flows.</p></li>
+          </ol>
+        </section>
+
+
+        <!-- 04 · CORE FLOWS -->
+        <section class="cs-section" id="features">
+          <span class="hand-label">04 · core flows</span>
+          <h2>Four flows built around the post-meal window</h2>
+          <div class="cards">
+            <div class="card reveal">
+              <span class="tag">flow 1</span>
+              <h3>Onboarding &amp; intention setting</h3>
+              <p>People choose a doable goal, like a 10-minute walk, and seal it with a playful pinky-promise pledge that links meals to movement.</p>
+            </div>
+            <div class="card reveal">
+              <span class="tag">flow 2</span>
+              <h3>Post-meal walk</h3>
+              <p>Home → log a meal → walk → pet reacts. Logging a meal starts a 30-minute window, and finishing the activity fills the pet's health bars.</p>
+            </div>
+            <div class="card reveal">
+              <span class="tag">flow 3</span>
+              <h3>Community walking parties</h3>
+              <p>Community → group challenge → rewards. Friends pool active minutes toward one shared weekly goal and earn rewards together.</p>
+            </div>
+            <div class="card reveal">
+              <span class="tag">flow 4</span>
+              <h3>Scrapbook</h3>
+              <p>Walks and challenges unlock collectible stickers and fun facts about blood sugar and movement.</p>
+            </div>
+          </div>
+          <div class="screens screens--paper">
+            <figure class="reveal"><img src="images/overcome/home-intention.webp" alt="Home screen with the intention setting card and a Connect to Calendar button" loading="lazy" /><figcaption>intention setting</figcaption></figure>
+            <figure class="reveal"><img src="images/overcome/home-lunch.webp" alt="Home screen at lunchtime with an I just ate! button" loading="lazy" /><figcaption>post-meal prompt</figcaption></figure>
+            <figure class="reveal"><img src="images/overcome/pet-main.webp" alt="Pet screen showing Finn the dog with happiness, activity, food, and cleanliness bars" loading="lazy" /><figcaption>the pet</figcaption></figure>
+            <figure class="reveal"><img src="images/overcome/community.webp" alt="Community tab with a shared group challenge progress bar and group history" loading="lazy" /><figcaption>community</figcaption></figure>
+          </div>
+        </section>
+
+
+        <!-- 05 · DESIGN DECISIONS -->
+        <section class="cs-section" id="decisions">
+          <span class="hand-label">05 · design decisions</span>
+          <h2>Choosing the version that keeps people coming back</h2>
+          <p>Each behavior-change feature is grounded in theory. For each one we weighed alternatives and picked the option least likely to make people quit.</p>
+
+          <h3 style="margin-top: 28px;">Virtual pet: non-punitive</h3>
+          <p><strong>Theory:</strong> operant conditioning (positive reinforcement), artificial accountability, and affective attachment. Prediabetes gives no physical feedback, so the pet's happy animations act as an immediate, visible reward.</p>
+          <div class="cards">
+            <div class="card reveal"><span class="tag">considered</span><h3>Blood sugar charts</h3><p>Medically accurate, but they depend on health literacy and can overwhelm people with data.</p></div>
+            <div class="card reveal"><span class="tag">considered</span><h3>A pet that gets sick</h3><p>Fear of loss motivates in the short term, but frustration often leads people to delete the app.</p></div>
+            <div class="card reveal"><span class="tag">chosen</span><h3>A sleepy pet that recovers</h3><p>When you're inactive, the pet gets sleepy instead of dying, and it perks up as soon as you walk. Attachment stays; shame doesn't.</p></div>
+          </div>
+          <div class="screens screens--paper">
+            <figure class="reveal"><img src="images/overcome/pet-main.webp" alt="Finn awake with partly filled health bars" loading="lazy" /><figcaption>after a walk</figcaption></figure>
+            <figure class="reveal"><img src="images/overcome/pet-sleepy.webp" alt="Finn asleep with empty health bars" loading="lazy" /><figcaption>inactive: sleepy, not sick</figcaption></figure>
+          </div>
+
+          <h3 style="margin-top: 28px;">Walking parties: one challenge at a time</h3>
+          <p><strong>Theory:</strong> Self-Determination Theory (relatedness), Social Cognitive Theory (social proof and modeling), and social accountability.</p>
+          <div class="cards">
+            <div class="card reveal"><span class="tag">considered</span><h3>Many challenges at once</h3><p>Motivating for athletic users, but overwhelming for people with lower baseline fitness, our main audience.</p></div>
+            <div class="card reveal"><span class="tag">considered</span><h3>A public feed</h3><p>More content, but it raises privacy concerns about sharing health conditions and shifts focus away from prevention.</p></div>
+            <div class="card reveal"><span class="tag">chosen</span><h3>One small group goal</h3><p>Invited friends pool minutes toward a shared goal instead of ranking against each other, so every contribution helps.</p></div>
+          </div>
+
+          <h3 style="margin-top: 28px;">Intention setting: a playful pledge</h3>
+          <p><strong>Theory:</strong> implementation intentions ("if-then" planning), commitment and consistency, and self-efficacy.</p>
+          <div class="cards">
+            <div class="card reveal"><span class="tag">considered</span><h3>A formal contract</h3><p>Emphasizes accountability, but the serious tone can feel intimidating to someone anxious about a new diagnosis.</p></div>
+            <div class="card reveal"><span class="tag">considered</span><h3>Contract plus pinky promise</h3><p>Warmer, but having both felt redundant and too much for onboarding.</p></div>
+            <div class="card reveal"><span class="tag">chosen</span><h3>A pinky-promise pledge</h3><p>People set a starting goal and seal it with a playful pledge. It keeps the weight of commitment while staying warm and low-pressure.</p></div>
+          </div>
+        </section>
+
+
+        <!-- 06 · FINAL SCREENS -->
+        <section class="cs-section" id="screens">
+          <span class="hand-label">06 · final screens</span>
+          <h2>The hi-fi prototype</h2>
+          <div class="screens screens--paper">
+            <figure class="reveal"><img src="images/overcome/home-lunch.webp" alt="Home screen at lunchtime" loading="lazy" /><figcaption>home</figcaption></figure>
+            <figure class="reveal"><img src="images/overcome/pet-main.webp" alt="Pet screen with Finn" loading="lazy" /><figcaption>pet</figcaption></figure>
+            <figure class="reveal"><img src="images/overcome/challenge.webp" alt="Group challenge details: Groove Together, walking time 0 of 100 minutes, Invite Friends button" loading="lazy" /><figcaption>group challenge</figcaption></figure>
+            <figure class="reveal"><img src="images/overcome/stickers.webp" alt="Scrapbook sticker collection with avocados, frogs, and dinosaurs" loading="lazy" /><figcaption>scrapbook stickers</figcaption></figure>
+          </div>
+        </section>
+
+
+        <!-- 07 · REFLECTION -->
+        <section class="cs-section" id="reflection">
+          <span class="hand-label">07 · reflection</span>
+          <h2>What we learned</h2>
+          <div class="cards">
+            <div class="card reveal">
+              <span class="tag">what we learned</span>
+              <h3>Tie habits to familiar cues</h3>
+              <p>Habits are easier to build when they're linked to something people already do, so we linked movement to meals.</p>
+            </div>
+            <div class="card reveal">
+              <span class="tag">what we learned</span>
+              <h3>Keep motivation gentle</h3>
+              <p>Rewards, achievable goals, and supportive social accountability help sustain motivation better than pressure or shame.</p>
+            </div>
+            <div class="card reveal">
+              <span class="tag">next step</span>
+              <h3>Test with the people it's for</h3>
+              <p>Test with people at risk of prediabetes to see whether the goals, pet rewards, and group challenges feel motivating and achievable, then refine.</p>
+            </div>
+          </div>
+
+          <div class="next-project reveal" style="margin-top: 40px;">
+            <div>
+              <span class="hand-label">next up</span>
+              <h3 style="margin:0;">ctrl^shift</h3>
+            </div>
+            <a class="btn btn--primary" href="ctrl-shift.html">View project →</a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+
+  <footer class="site-footer" style="margin-top: 64px;">
+    <div class="container">
+      <span>© <span data-year>2026</span> Jessica Donoho · Ypsilanti, MI</span>
+      <span><a href="projects.html">← all projects</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

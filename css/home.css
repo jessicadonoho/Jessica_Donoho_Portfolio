@@ -1,0 +1,100 @@
+/* ==========================================================================
+   HOME PAGE (Dec 2026 redesign) — only index.html loads this file.
+   Shared pieces (poster hero parts, butterfly, project cards, photo roll)
+   are in styles.css section 21. This file lays them out the way the
+   home page uses them: hero → Projects (torn strip) → Photo roll → About (torn strip).
+   ========================================================================== */
+
+.home2 h1, .home2 h2, .home2 h3 { font-family: "Fraunces", var(--font-display); }
+.home2 { background: var(--paper); }
+
+/* --- Hero --- */
+.hp-hero {
+  position: relative; overflow: hidden;
+  min-height: calc(84svh - 64px);
+  display: grid; align-items: center;
+  background: #F9F5E8;
+  padding: 56px 0 72px;
+}
+/* Centered: the name block and photo sit as one group in the middle of the page */
+@media (min-width: 821px) {
+  .home2 .hero-grid { grid-template-columns: max-content max-content; justify-content: center; }
+  .home2 .hero-name { text-align: center; }
+  .home2 .hero-name .tagline, .home2 .hero-name .hero-links, .home2 .hero-name .ticket { margin-left: auto; margin-right: auto; }
+  .home2 .hero-name .ticket { justify-content: center; max-width: 340px; }
+  .home2 .hero-name .hero-links { justify-content: center; }
+  .home2 .hero-photo { width: min(430px, 40vw); margin-left: -64px; }
+}
+
+.home2 .hero--poster h1.jess,
+.home2 .hero-photo .ghost { font-family: "Fraunces", Georgia, serif; font-weight: 500; }
+.home2 .hero--poster h1.jess em,
+.home2 .hero-photo .ghost em { font-weight: 300; }
+.home2 .hero--poster .tagline { font-family: var(--font-body); font-weight: 400; color: var(--ink); }
+
+/* --- Split sections: torn photo strip + panel --- */
+.hp-split { display: grid; grid-template-columns: clamp(120px, 15vw, 210px) minmax(0, 1fr); background: #FBF8EF; }
+.hp-strip { position: relative; }
+.hp-strip > div { position: sticky; top: 0; height: 100svh; filter: drop-shadow(3px 1px 3px rgba(44, 58, 46, .25)); }
+.hp-strip i, .hp-strip img {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  -webkit-mask-image: var(--edge), linear-gradient(#000, #000); mask-image: var(--edge), linear-gradient(#000, #000);
+  -webkit-mask-size: 64px 100%, calc(100% - 63px) 100%; mask-size: 64px 100%, calc(100% - 63px) 100%;
+  -webkit-mask-position: right top, left top; mask-position: right top, left top;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.hp-strip i { background: #FFFDF6; --edge: url("../images/redesign/edge-fringe.png"); }
+.hp-strip img { object-fit: cover; object-position: 52% center; --edge: url("../images/redesign/edge-photo.png"); }
+.hp-strip--peacock img { object-position: 67% center; }
+
+.hp-panel { padding: clamp(64px, 9vw, 110px) clamp(16px, 5vw, 72px) clamp(64px, 8vw, 100px); }
+.hp-panel h2 {
+  font-weight: 600; font-size: clamp(2.4rem, 5vw, 3.5rem); letter-spacing: .06em;
+  color: var(--moss-dark); margin: 0 0 clamp(28px, 4vw, 44px);
+}
+.hp-panel .pcards { max-width: 1120px; }
+.hp-more { margin-top: 26px; font-weight: 800; }
+.hp-more span { color: var(--ink-soft); margin: 0 8px; }
+
+/* --- Photo roll --- */
+.hp-photos { background: #EFE9DA; padding: clamp(64px, 8vw, 104px) clamp(16px, 5vw, 72px); text-align: center; }
+.hp-photos h2 { font-weight: 600; font-size: clamp(2.4rem, 5vw, 3.5rem); letter-spacing: .04em; color: var(--moss-dark); margin: 0; }
+.hp-sub { color: var(--ink-soft); margin: 8px 0 0; }
+
+/* --- About --- */
+.hp-about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; max-width: 1180px; }
+.hp-about h2 { grid-column: 1 / -1; margin-bottom: 0; }
+.hp-about p { margin: 0 0 16px; max-width: 60ch; }
+.hp-note {
+  position: relative;
+  background: var(--wave, none), #FFFDF3; border-radius: 14px;
+  padding: 22px 26px; box-shadow: 0 6px 18px -12px rgba(44, 58, 46, .35);
+}
+.hp-note::before {
+  content: ""; position: absolute; top: -12px; left: 50%; translate: -50% 0;
+  width: 90px; height: 24px; background: rgba(248, 206, 140, .8);
+}
+.hp-note h3 { font-size: 1.35rem; margin: 0 0 8px; color: var(--moss-dark); }
+.hp-note ul { margin: 0; padding-left: 20px; }
+.hp-contact {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px;
+  border-top: 1px solid var(--line); padding-top: 28px; margin-top: 12px;
+}
+.hp-contact b { font-family: "Fraunces", serif; font-size: 1.35rem; color: var(--moss-dark); margin-right: auto; }
+.hp-contact a, .hp-contact button { font-weight: 800; color: var(--moss-dark); }
+.hp-contact button { background: none; border: 2px solid var(--moss-dark); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-weight: 800; }
+
+/* --- Phones: strips become torn bands across the top of their section --- */
+@media (max-width: 760px) {
+  .hp-split { grid-template-columns: 1fr; }
+  .hp-strip > div { position: relative; height: 150px; filter: drop-shadow(1px 3px 3px rgba(44, 58, 46, .25)); }
+  .hp-strip i, .hp-strip img {
+    -webkit-mask-size: 100% 64px, 100% calc(100% - 63px); mask-size: 100% 64px, 100% calc(100% - 63px);
+    -webkit-mask-position: left bottom, left top; mask-position: left bottom, left top;
+  }
+  .hp-strip i { --edge: url("../images/redesign/edge-fringe-h.png"); }
+  .hp-strip img { --edge: url("../images/redesign/edge-photo-h.png"); object-position: center 40%; }
+  .hp-strip--peacock img { object-position: 60% 8%; }
+  .hp-hero { min-height: 0; padding: 28px 0 64px; }
+}
+@media (max-width: 900px) { .hp-about { grid-template-columns: 1fr; } }
