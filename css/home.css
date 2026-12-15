@@ -28,13 +28,14 @@
 /* Laptop widths: keep a small gap so the photo never covers the tagline, buttons or ticket */
 @media (min-width: 821px) and (max-width: 1280px) {
   .home2 .hero-photo { width: min(360px, 34vw); margin-left: 32px; }
-  .home2 .hero--poster h1.jess, .home2 .hero-photo .ghost { font-size: clamp(3.4rem, 8vw, 6.5rem); }   /* ghost must match the name size */
+  .home2 .hero--poster h1.jess, .home2 .hero-photo .ghost { font-size: clamp(2.9rem, 6.8vw, 5.5rem); }   /* ghost must match the name size */
 }
 
+/* Klandestin @font-face lives in styles.css (shared by every page) */
 .home2 .hero--poster h1.jess,
-.home2 .hero-photo .ghost { font-family: "Fraunces", Georgia, serif; font-weight: 500; }
+.home2 .hero-photo .ghost { font-family: "Klandestin", Georgia, serif; font-weight: 400; }
 .home2 .hero--poster h1.jess em,
-.home2 .hero-photo .ghost em { font-weight: 300; }
+.home2 .hero-photo .ghost em { font-weight: 400; }
 .home2 .hero--poster .tagline { font-family: var(--font-body); font-weight: 400; color: var(--ink); }
 
 /* --- Split sections: torn photo strip + panel --- */

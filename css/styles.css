@@ -166,15 +166,39 @@ img { max-width: 100%; display: block; }
   height: 68px;
 }
 
-/* Logo: little leaf icon + name */
+/* Klandestin (1001Fonts demo, free-for-commercial-use license): self-hosted from font/ls-klandestin-demo/ */
+@font-face {
+  font-family: "Klandestin";
+  src: url("../font/ls-klandestin-demo/Klandestin.otf") format("opentype");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+
+/* Logo: little leaf icon + name (also the home link) */
 .logo {
   display: flex; align-items: center; gap: 8px;
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: "Golifez Bright", var(--font-display);
+  font-weight: 400;
   font-size: 1.2rem;
   color: var(--ink);
   text-decoration: none;
-  font-style: italic;
+  font-style: normal;
+}
+/* Golifez Bright Serif (1001Fonts demo, free-for-commercial-use license): self-hosted from font/golifez-bright-demo/ */
+@font-face {
+  font-family: "Golifez Bright";
+  src: url("../font/golifez-bright-demo/Golifez%20Bright%20Serif%20-%20Personal%20Demo.otf") format("opentype");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+/* Home page only: the logo uses Golifez Bright; the font has one weight, so bold is thickened by the browser */
+.logo--home { font-weight: 700; }
+/* Current page: the home link is underlined in moss so you can see you're on the home page */
+.logo[aria-current="page"] {
+  color: var(--moss-dark);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--moss);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
 }
 .logo img { width: 34px; height: 34px; transition: transform .4s; }
 .logo:hover img { transform: scale(1.08); }
@@ -201,8 +225,9 @@ img { max-width: 100%; display: block; }
   font-size: 0.95rem;
   transition: background .2s;
 }
-.nav-links a:hover,
-.nav-links a[aria-current="page"] { background: var(--sage); color: var(--ink); }
+.nav-links a:hover { background: var(--sage); color: var(--ink); }
+/* Current page: solid moss pill with light text, so it stands out from hover */
+.nav-links a[aria-current="page"] { background: var(--moss-dark); color: var(--paper); font-weight: 700; }
 
 /* Hamburger button — hidden once the links fit in a row (see section 19) */
 .nav-toggle {
@@ -1512,14 +1537,14 @@ Skip to main
 .hero-photo .ghost {
   font-family: var(--font-display);
   font-weight: 500; font-style: normal;
-  font-size: clamp(3.6rem, 10vw, 9.5rem);
+  font-size: clamp(3rem, 8.5vw, 8rem);
   line-height: .9; letter-spacing: -.02em;
   white-space: nowrap; margin: 0;
   color: var(--moss-dark);
 }
 .hero--poster h1.jess em, .hero-photo .ghost em { display: block; font-style: italic; font-weight: 400; }
 .hero--poster h1.jess span, .hero-photo .ghost span { display: block; padding-left: .55em; }
-.hero--poster .tagline { font-size: clamp(1.15rem, 1.9vw, 1.4rem); max-width: 28ch; margin: 24px 0 0; line-height: 1.4; }
+.hero--poster .tagline { font-size: clamp(1.15rem, 1.9vw, 1.4rem); max-width: 28ch; margin: 8px 0 0; line-height: 1.4; }
 
 .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .hero-links .btn svg { width: 18px; height: 18px; fill: currentColor; }
@@ -1551,7 +1576,7 @@ Skip to main
   .hero--poster { padding: 28px 0 96px; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-photo { order: -1; justify-self: end; margin: 0 0 -96px; width: min(56%, 260px); aspect-ratio: 1; }   /* -96px: the name's "ho" sits under the photo's bottom edge */
-  .hero--poster h1.jess, .hero-photo .ghost { font-size: clamp(3.4rem, 16vw, 6.5rem); }
+  .hero--poster h1.jess, .hero-photo .ghost { font-size: clamp(2.9rem, 13.6vw, 5.5rem); }
 }
 
 /* --- 21b. Butterfly: rests, opens its wings now and then, flutters when the cursor passes --- */
