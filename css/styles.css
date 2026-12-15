@@ -1549,6 +1549,9 @@ Skip to main
 .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .hero-links .btn svg { width: 18px; height: 18px; fill: currentColor; }
 .hero-links .btn { display: inline-flex; align-items: center; gap: 9px; }
+/* No hover animation on the hero buttons: the lift made them flicker */
+.hero-links .btn { transition: none; }
+.hero-links .btn:hover { transform: none; }
 
 .ticket {
   display: flex; align-items: flex-end; gap: 22px;
