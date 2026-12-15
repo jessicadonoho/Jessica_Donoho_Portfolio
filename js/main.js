@@ -499,6 +499,9 @@
     place();
     window.addEventListener("resize", place);
     if (document.fonts) document.fonts.ready.then(place);
+    /* Re-place the ghost whenever the name or photo changes size, e.g. when CSS breakpoints apply */
+    if ("ResizeObserver" in window) new ResizeObserver(place).observe(name), new ResizeObserver(place).observe(photoFrame);
+    window.addEventListener("load", place);
   }
 
   /* b. Barcode ------------------------------------------------------------- */

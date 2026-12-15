@@ -21,9 +21,14 @@
   .home2 .hero-grid { grid-template-columns: max-content max-content; justify-content: center; }
   .home2 .hero-name { text-align: center; }
   .home2 .hero-name .tagline, .home2 .hero-name .hero-links, .home2 .hero-name .ticket { margin-left: auto; margin-right: auto; }
-  .home2 .hero-name .ticket { justify-content: center; max-width: 340px; }
+  .home2 .hero-name .ticket { justify-content: space-between; max-width: 340px; text-align: left; }
   .home2 .hero-name .hero-links { justify-content: center; }
   .home2 .hero-photo { width: min(430px, 40vw); margin-left: -64px; }
+}
+/* Laptop widths: keep a small gap so the photo never covers the tagline, buttons or ticket */
+@media (min-width: 821px) and (max-width: 1280px) {
+  .home2 .hero-photo { width: min(360px, 34vw); margin-left: 32px; }
+  .home2 .hero--poster h1.jess, .home2 .hero-photo .ghost { font-size: clamp(3.4rem, 8vw, 6.5rem); }   /* ghost must match the name size */
 }
 
 .home2 .hero--poster h1.jess,
