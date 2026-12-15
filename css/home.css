@@ -5,7 +5,8 @@
    home page uses them: hero → Projects (torn strip) → Photo roll → About (torn strip).
    ========================================================================== */
 
-.home2 h1, .home2 h2, .home2 h3 { font-family: "Fraunces", var(--font-display); }
+.home2 h1 { font-family: "Fraunces", var(--font-display); }
+.home2 h2, .home2 h3 { font-family: "Neuton", Georgia, serif; }
 .home2 { background: var(--paper); }
 
 /* --- Hero --- */
